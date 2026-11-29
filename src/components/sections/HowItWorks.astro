@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+const steps = (await getCollection('steps')).sort((a, b) => a.data.order - b.data.order);
+---
+<!-- Desktop: pinned horizontal scroll (sticky + translateX). Phones / reduced motion: stacked cards. -->
+<section id="how-it-works" class="relative scroll-mt-20 bg-charcoal text-white lg:h-[var(--hiw-h,400svh)] motion-reduce:lg:h-auto" aria-labelledby="hiw-title" data-hiw>
+  <div class="lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:overflow-hidden motion-reduce:lg:static motion-reduce:lg:h-auto">
+    <div class="mx-auto w-full max-w-7xl px-4 pt-24 sm:px-6 lg:pt-16">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange">How it works</p>
+          <h2 id="hiw-title" class="mt-3 text-4xl leading-tight sm:text-6xl">Six steps, <em class="italic">one crew.</em></h2>
+        </div>
+        <!-- Progress 1–6 -->
+        <ol class="hidden items-center gap-2 lg:flex" aria-hidden="true">
+          {steps.map((_, i) => (
+            <li class="flex items-center gap-2">
+              <span class="grid size-9 place-items-center rounded-full border border-white/25 font-display text-sm text-white/60 transition-colors" data-hiw-dot={i}>{i + 1}</span>
+              {i < steps.length - 1 && <span class="block h-px w-8 bg-white/20"><span class="block h-full bg-orange" style="width:0%" data-hiw-line={i}></span></span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <div class="mt-10 pb-24 lg:mt-12 lg:pb-0">
+      <ol class="flex flex-col gap-5 px-4 sm:px-6 lg:w-max lg:flex-row lg:gap-6 lg:px-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:will-change-transform motion-reduce:lg:w-auto motion-reduce:lg:flex-wrap" data-hiw-track>
+        {steps.map((s, i) => (
+          <li class="group relative flex gap-5 overflow-hidden rounded-3xl bg-white/[0.04] p-5 ring-1 ring-white/10 sm:p-6 lg:h-[58svh] lg:w-[min(30rem,38vw)] lg:flex-col lg:p-8" data-reveal>
+            <span class="w-[4.5rem] shrink-0 font-display text-5xl leading-none text-orange lg:w-auto lg:text-8xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="flex-1 lg:flex lg:flex-col">
+              <h3 class="text-2xl lg:mt-auto lg:text-4xl">{s.data.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-white/75 lg:mt-4 lg:text-base">{s.data.text}</p>
+            </div>
+            <div class="absolute -right-6 -top-6 size-28 overflow-hidden rounded-full opacity-25 ring-1 ring-white/10 lg:static lg:order-first lg:ml-auto lg:size-24 lg:opacity-90" aria-hidden="true">
+              <Image src={s.data.image} alt="" widths={[120, 240]} sizes="112px" class="h-full w-full object-cover" />
+            </div>
+          </li>
+        ))}
+        <li class="hidden lg:flex lg:h-[58svh] lg:w-[min(26rem,32vw)] lg:flex-col lg:justify-center lg:gap-6 lg:p-8">
+          <p class="font-display text-4xl leading-tight">Ready for <em class="italic text-orange">step one?</em></p>
+          <a href="/contact" data-magnetic class="self-start rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:bg-white">Raise a request</a>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const sec = document.querySelector<HTMLElement>('[data-hiw]');
+  const track = sec?.querySelector<HTMLElement>('[data-hiw-track]');
+  const mq = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+  if (sec && track) {
+    const dots = [...sec.querySelectorAll<HTMLElement>('[data-hiw-dot]')];
+    const lines = [...sec.querySelectorAll<HTMLElement>('[data-hiw-line]')];
+    let st: ScrollTrigger | undefined;
+    const setup = () => {
+      st?.kill(); st = undefined;
+      track.style.transform = '';
+      sec.style.removeProperty('--hiw-h');
+      if (!mq.matches) return;
+      const distance = () => Math.max(0, track.scrollWidth - innerWidth);
+      sec.style.setProperty('--hiw-h', `${distance() + innerHeight}px`);
+      st = ScrollTrigger.create({
+        trigger: sec, start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          track.style.transform = `translate3d(${-self.progress * distance()}px,0,0)`;
+          const pos = self.progress * (dots.length - 1);
+          dots.forEach((d, i) => d.classList.toggle('!bg-orange', i <= Math.round(pos)));
+          dots.forEach((d, i) => d.classList.toggle('!text-ink', i <= Math.round(pos)));
+          lines.forEach((l, i) => (l.style.width = `${Math.min(1, Math.max(0, pos - i)) * 100}%`));
+        },
+      });
+      ScrollTrigger.refresh();
+    };
+    setup();
+    mq.addEventListener('change', setup);
+    addEventListener('resize', () => { if (mq.matches) sec.style.setProperty('--hiw-h', `${Math.max(0, track.scrollWidth - innerWidth) + innerHeight}px`); });
+  }
+</script>
