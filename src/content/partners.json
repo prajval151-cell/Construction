@@ -1,10 +1,52 @@
-[
-  { "id": "sundaram-finance", "kind": "bank", "name": "Sundaram Finance", "logo": "../assets/seed/partners/sundaram-finance.png" },
-  { "id": "sbi-home-loans", "kind": "bank", "name": "SBI Home Loans", "logo": "../assets/seed/partners/sbi-home-loans.png" },
-  { "id": "hdfc-home-loans", "kind": "bank", "name": "HDFC Home Loans", "logo": "../assets/seed/partners/hdfc-home-loans.png" },
-  { "id": "kvb", "kind": "client", "name": "Karur Vysya Bank (KVB)", "logo": "../assets/seed/clients/client-1.png" },
-  { "id": "powerconz", "kind": "client", "name": "Powerconz MEP Systems India Pvt Ltd", "logo": "../assets/seed/clients/client-2.png" },
-  { "id": "client-3", "kind": "client", "name": "TODO: client name (yellow crest, Estd. 1903)", "logo": "../assets/seed/clients/client-3.png" },
-  { "id": "metal-scope", "kind": "client", "name": "Metal Scope India Pvt Ltd", "logo": "../assets/seed/clients/client-4.png" },
-  { "id": "jay-dheep", "kind": "client", "name": "Jay Dheep Techno Enterprises", "logo": "../assets/seed/clients/client-5.png" }
-]
+{
+  "items": [
+    {
+      "id": "sundaram-finance",
+      "kind": "bank",
+      "name": "Sundaram Finance",
+      "logo": "../assets/seed/partners/sundaram-finance.png"
+    },
+    {
+      "id": "sbi-home-loans",
+      "kind": "bank",
+      "name": "SBI Home Loans",
+      "logo": "../assets/seed/partners/sbi-home-loans.png"
+    },
+    {
+      "id": "hdfc-home-loans",
+      "kind": "bank",
+      "name": "HDFC Home Loans",
+      "logo": "../assets/seed/partners/hdfc-home-loans.png"
+    },
+    {
+      "id": "kvb",
+      "kind": "client",
+      "name": "Karur Vysya Bank (KVB)",
+      "logo": "../assets/seed/clients/client-1.png"
+    },
+    {
+      "id": "powerconz",
+      "kind": "client",
+      "name": "Powerconz MEP Systems India Pvt Ltd",
+      "logo": "../assets/seed/clients/client-2.png"
+    },
+    {
+      "id": "client-3",
+      "kind": "client",
+      "name": "TODO: client name (yellow crest, Estd. 1903)",
+      "logo": "../assets/seed/clients/client-3.png"
+    },
+    {
+      "id": "metal-scope",
+      "kind": "client",
+      "name": "Metal Scope India Pvt Ltd",
+      "logo": "../assets/seed/clients/client-4.png"
+    },
+    {
+      "id": "jay-dheep",
+      "kind": "client",
+      "name": "Jay Dheep Techno Enterprises",
+      "logo": "../assets/seed/clients/client-5.png"
+    }
+  ]
+}

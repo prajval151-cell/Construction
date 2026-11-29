@@ -1,0 +1,244 @@
+# Decap CMS: the owner's editor at /admin. See ADMIN_GUIDE.md.
+# Login: GitHub, through Netlify's OAuth provider (Netlify → Site configuration → Access & security → OAuth).
+backend:
+  name: github
+  repo: prajval151-cell/Construction
+  branch: main
+  commit_messages:
+    create: "Website editor: add {{collection}} “{{slug}}”"
+    update: "Website editor: update {{collection}} “{{slug}}”"
+    delete: "Website editor: delete {{collection}} “{{slug}}”"
+    uploadMedia: "Website editor: upload “{{path}}”"
+    deleteMedia: "Website editor: delete “{{path}}”"
+
+site_url: https://aaravconstructioncompany.com
+display_url: https://aaravconstructioncompany.com
+locale: en
+
+# Photos uploaded in the editor go here. Image fields below say the path relative to their file,
+# because the site's image optimiser needs relative paths.
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+collections:
+  # ---------------------------------------------------------------- Company details
+  - name: settings
+    label: Company details
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Phone, WhatsApp, address & homepage numbers
+        file: src/content/settings.json
+        fields:
+          - { name: companyName, label: Company name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: phone, label: Main phone (shown on the site), widget: string, hint: "e.g. +91 95143 26282" }
+          - { name: phoneAlt, label: Second phone, widget: string, required: false }
+          - { name: whatsapp, label: WhatsApp number, widget: string, hint: "With country code, e.g. +91 95143 26282. Write TODO to hide WhatsApp buttons." }
+          - { name: whatsappMessage, label: First WhatsApp message (pre-typed for visitors), widget: text }
+          - { name: email, label: Email for leads, widget: string }
+          - name: addresses
+            label: Office addresses
+            widget: list
+            fields:
+              - { name: label, label: Name, widget: string, hint: "e.g. Chennai (Porur)" }
+              - { name: lines, label: Address lines, widget: list, field: { name: line, label: Line, widget: string } }
+          - name: social
+            label: Social links
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+          - name: stats
+            label: Homepage numbers
+            widget: list
+            fields:
+              - { name: value, label: Number, widget: number }
+              - { name: suffix, label: After the number, widget: string, required: false, hint: "e.g. + or %" }
+              - { name: label, label: Label, widget: string }
+          - { name: rentalResaleBanner, label: Rental & resale banner text, widget: string }
+          - { name: heroTotalDays, label: Typical build time in days (shows a Day counter on the top animation; leave empty to hide), widget: number, required: false }
+
+  # ---------------------------------------------------------------- Packages
+  - name: packages
+    label: Packages
+    label_singular: Package
+    folder: src/content/packages
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{name}}"
+    identifier_field: name
+    summary: "{{name}} — ₹{{pricePerSqft}}/sq ft"
+    sortable_fields: [order, name, pricePerSqft]
+    editor: { preview: false }
+    fields:
+      - { name: name, label: Package name, widget: string }
+      - { name: pricePerSqft, label: Price per sq ft (₹), widget: number, value_type: int }
+      - { name: order, label: Position (1 = first), widget: number, value_type: int }
+      - { name: highlight, label: Mark as "Most chosen", widget: boolean, default: false }
+      - { name: keyHighlights, label: 3 highlights on the card, widget: list, max: 3, field: { name: point, label: Highlight, widget: string } }
+      - name: specs
+        label: Specifications
+        widget: list
+        summary: "{{fields.group}}"
+        fields:
+          - { name: group, label: Section, widget: select, options: [Design, Project Management, Structure, Flooring, "Tiles & Faucets", "Doors & Windows", Painting, Electrical] }
+          - { name: items, label: Lines, widget: list, field: { name: line, label: Line, widget: string, hint: "Write it as  Label: details  e.g.  Cement: Ramco / Dalmia" } }
+
+  # ---------------------------------------------------------------- Projects
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{title}}"
+    sortable_fields: [order, title]
+    summary: "{{title}} ({{status}})"
+    fields:
+      - { name: title, label: Project name, widget: string }
+      - { name: location, label: Location, widget: string, required: false, hint: "e.g. Porur, Chennai" }
+      - { name: status, label: Status, widget: select, options: [completed, ongoing], default: completed }
+      - { name: order, label: Position (1 = first), widget: number, value_type: int, default: 10 }
+      - { name: cover, label: Cover photo, widget: image, media_folder: ../../assets/uploads, public_folder: ../../assets/uploads }
+      - { name: gallery, label: Build photos, widget: list, required: false, field: { name: photo, label: Photo, widget: image, media_folder: ../../assets/uploads, public_folder: ../../assets/uploads } }
+      - { name: beforeImage, label: Slider – before photo, widget: image, required: false, media_folder: ../../assets/uploads, public_folder: ../../assets/uploads }
+      - { name: afterImage, label: Slider – after photo, widget: image, required: false, media_folder: ../../assets/uploads, public_folder: ../../assets/uploads }
+      - { name: beforeLabel, label: Slider – before label, widget: string, default: Before }
+      - { name: afterLabel, label: Slider – after label, widget: string, default: After }
+      - { name: videoUrl, label: Video link (MP4), widget: string, required: false }
+      - { name: sqft, label: Built-up area (sq ft), widget: number, value_type: int, required: false }
+      - { name: package, label: Package used, widget: relation, collection: packages, value_field: "{{slug}}", search_fields: [name], display_fields: [name], required: false }
+      - { name: body, label: Story of the build, widget: markdown }
+
+  # ---------------------------------------------------------------- Photos
+  - name: gallery
+    label: Photo gallery
+    editor: { preview: false }
+    files:
+      - name: gallery
+        label: Inside the homes (gallery)
+        file: src/content/gallery.json
+        fields:
+          - name: items
+            label: Photos
+            widget: list
+            summary: "{{fields.alt}}"
+            fields:
+              - { name: id, label: Short name (no spaces), widget: string }
+              - { name: image, label: Photo, widget: image, media_folder: ../assets/uploads, public_folder: ../assets/uploads }
+              - { name: alt, label: What the photo shows (for blind visitors and Google), widget: string }
+              - { name: order, label: Position, widget: number, value_type: int }
+
+  # ---------------------------------------------------------------- Reviews
+  - name: testimonials
+    label: Customer reviews
+    label_singular: Review
+    folder: src/content/testimonials
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{name}}"
+    identifier_field: name
+    editor: { preview: false }
+    fields:
+      - { name: name, label: Customer name, widget: string }
+      - { name: text, label: What they said, widget: text }
+      - { name: photo, label: Photo (optional, with permission), widget: image, required: false, media_folder: ../../assets/uploads, public_folder: ../../assets/uploads }
+      - { name: project, label: Their project, widget: relation, collection: projects, value_field: "{{slug}}", search_fields: [title], display_fields: [title], required: false }
+
+  # ---------------------------------------------------------------- Calculator & other pages
+  - name: pages
+    label: Calculator, steps, services & more
+    editor: { preview: false }
+    files:
+      - name: calculator
+        label: Cost calculator rates
+        file: src/content/calculator.json
+        fields:
+          - { name: sumpRatePerLitre, label: Water sump – ₹ per litre, widget: number }
+          - { name: septicRatePerLitre, label: Septic tank – ₹ per litre, widget: number }
+          - { name: wallRatePerSqft, label: Compound wall – ₹ per sq ft of wall, widget: number }
+          - { name: sumpHint, label: Sump hint text, widget: string }
+          - { name: disclaimer, label: Note under the total, widget: string }
+          - name: floors
+            label: Floor options
+            widget: list
+            fields:
+              - { name: value, label: Extra floors above ground (0 = Ground only), widget: number, value_type: int }
+              - { name: label, label: Shown as, widget: string }
+      - name: about
+        label: About us text
+        file: src/content/about.md
+        fields:
+          - { name: title, label: Title, widget: hidden }
+          - { name: image, label: Image, widget: hidden }
+          - { name: body, label: About text, widget: markdown }
+      - name: steps
+        label: How it works (6 steps)
+        file: src/content/steps.json
+        fields:
+          - name: items
+            label: Steps
+            widget: list
+            summary: "{{fields.order}}. {{fields.title}}"
+            fields:
+              - { name: id, label: Short name (no spaces), widget: string }
+              - { name: order, label: Step number, widget: number, value_type: int }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: image, label: Picture, widget: image, media_folder: ../assets/uploads, public_folder: ../assets/uploads }
+      - name: partners
+        label: Banks & client logos
+        file: src/content/partners.json
+        fields:
+          - name: items
+            label: Logos
+            widget: list
+            summary: "{{fields.name}} ({{fields.kind}})"
+            fields:
+              - { name: id, label: Short name (no spaces), widget: string }
+              - { name: kind, label: Type, widget: select, options: [{ label: Bank partner, value: bank }, { label: Client, value: client }] }
+              - { name: name, label: Name, widget: string }
+              - { name: logo, label: Logo, widget: image, media_folder: ../assets/uploads, public_folder: ../assets/uploads }
+      - name: hero
+        label: Top animation – captions
+        file: src/content/scenes/hero.json
+        fields:
+          - { name: name, label: Name, widget: hidden }
+          - { name: framesPath, label: Frames folder, widget: hidden }
+          - { name: frameCount, label: Frame count, widget: hidden }
+          - { name: ext, label: Frame type, widget: hidden }
+          - { name: poster, label: Poster, widget: hidden }
+          - { name: aspect, label: Aspect, widget: hidden }
+          - { name: alt, label: Description of the animation (for blind visitors), widget: text }
+          - name: stages
+            label: Stages
+            widget: list
+            summary: "{{fields.label}} — {{fields.title}}"
+            fields:
+              - { name: at, label: Starts at (0 = top, 1 = end), widget: number, value_type: float, step: 0.01 }
+              - { name: label, label: Short label, widget: string }
+              - { name: title, label: Headline, widget: string }
+              - { name: text, label: Line under it, widget: string }
+
+  # ---------------------------------------------------------------- Services
+  - name: services
+    label: Services
+    label_singular: Service
+    folder: src/content/services
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{title}}"
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: order, label: Position, widget: number, value_type: int }
+      - { name: image, label: Picture, widget: image, media_folder: ../../assets/uploads, public_folder: ../../assets/uploads }
+      - { name: summary, label: Description, widget: text }
+      - { name: listTitle, label: List heading, widget: string, required: false }
+      - { name: points, label: List, widget: list, field: { name: point, label: Point, widget: string } }

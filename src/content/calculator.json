@@ -1,13 +1,33 @@
 {
-  "_note": "Rates copied from the live site calculator (Nov 2026). Compound wall = length (ft) x height (ft) x wallRate.",
   "floors": [
-    { "value": 0, "label": "Ground" },
-    { "value": 1, "label": "G+1" },
-    { "value": 2, "label": "G+2" },
-    { "value": 3, "label": "G+3" },
-    { "value": 4, "label": "G+4" },
-    { "value": 5, "label": "G+5" },
-    { "value": 6, "label": "G+6" }
+    {
+      "value": 0,
+      "label": "Ground"
+    },
+    {
+      "value": 1,
+      "label": "G+1"
+    },
+    {
+      "value": 2,
+      "label": "G+2"
+    },
+    {
+      "value": 3,
+      "label": "G+3"
+    },
+    {
+      "value": 4,
+      "label": "G+4"
+    },
+    {
+      "value": 5,
+      "label": "G+5"
+    },
+    {
+      "value": 6,
+      "label": "G+6"
+    }
   ],
   "sumpRatePerLitre": 24,
   "septicRatePerLitre": 18,

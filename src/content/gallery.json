@@ -1,194 +1,196 @@
-[
-  {
-    "id": "photo-15",
-    "image": "../assets/seed/projects/photo-15.jpg",
-    "alt": "Kitchen with marble-look floor tiles and full-height cabinets",
-    "order": 1
-  },
-  {
-    "id": "photo-34",
-    "image": "../assets/seed/projects/photo-34.jpg",
-    "alt": "Bathroom with blue marble-look tiles and wall-mounted toilet",
-    "order": 2
-  },
-  {
-    "id": "photo-2",
-    "image": "../assets/seed/projects/photo-2.jpg",
-    "alt": "Bedroom wardrobe with sliding glass-and-laminate shutters",
-    "order": 3
-  },
-  {
-    "id": "photo-26",
-    "image": "../assets/seed/projects/photo-26.jpg",
-    "alt": "Staircase with dark granite steps and steel railing",
-    "order": 4
-  },
-  {
-    "id": "photo-30",
-    "image": "../assets/seed/projects/photo-30.jpg",
-    "alt": "Built-in shelving with warm LED strip lights",
-    "order": 5
-  },
-  {
-    "id": "photo-25",
-    "image": "../assets/seed/projects/photo-25.jpg",
-    "alt": "White terrace with pergola and coconut trees beyond",
-    "order": 6
-  },
-  {
-    "id": "photo-24",
-    "image": "../assets/seed/projects/photo-24.jpg",
-    "alt": "Stairwell with a jali skylight and steel railing",
-    "order": 7
-  },
-  {
-    "id": "photo-12",
-    "image": "../assets/seed/projects/photo-12.jpg",
-    "alt": "Bathroom with blue marble-look wall tiles",
-    "order": 8
-  },
-  {
-    "id": "photo-3",
-    "image": "../assets/seed/projects/photo-3.jpg",
-    "alt": "Pooja unit with a carved jali door above a wooden cabinet",
-    "order": 9
-  },
-  {
-    "id": "photo-13",
-    "image": "../assets/seed/projects/photo-13.jpg",
-    "alt": "Kitchen with dark and white modular cabinets",
-    "order": 10
-  },
-  {
-    "id": "photo-27",
-    "image": "../assets/seed/projects/photo-27.jpg",
-    "alt": "Bathroom with dark marble-look wall tiles and glass partition",
-    "order": 11
-  },
-  {
-    "id": "photo-35",
-    "image": "../assets/seed/projects/photo-35.jpg",
-    "alt": "Sliding wardrobe with glossy cream and bronze panels",
-    "order": 12
-  },
-  {
-    "id": "photo-9",
-    "image": "../assets/seed/projects/photo-9.jpg",
-    "alt": "Terrace with red clay tiles and a view over the neighbourhood",
-    "order": 13
-  },
-  {
-    "id": "photo-29",
-    "image": "../assets/seed/projects/photo-29.jpg",
-    "alt": "Hall with glossy floor tiles and wide windows",
-    "order": 14
-  },
-  {
-    "id": "photo-10",
-    "image": "../assets/seed/projects/photo-10.jpg",
-    "alt": "Staircase seen from above with steel railing",
-    "order": 15
-  },
-  {
-    "id": "photo-8",
-    "image": "../assets/seed/projects/photo-8.jpg",
-    "alt": "Full-height beige wardrobe with a built-in mirror",
-    "order": 16
-  },
-  {
-    "id": "photo-32",
-    "image": "../assets/seed/projects/photo-32.jpg",
-    "alt": "Bathroom with blue tiles, counter basin and wall-hung toilet",
-    "order": 17
-  },
-  {
-    "id": "photo-20",
-    "image": "../assets/seed/projects/photo-20.jpg",
-    "alt": "Bedroom with glass doors opening to a balcony",
-    "order": 18
-  },
-  {
-    "id": "photo-16",
-    "image": "../assets/seed/projects/photo-16.jpg",
-    "alt": "Kitchen with dark granite counter and wall cabinets",
-    "order": 19
-  },
-  {
-    "id": "photo-37",
-    "image": "../assets/seed/projects/photo-37.jpg",
-    "alt": "Bedroom with wall-mounted TV unit and wooden door",
-    "order": 20
-  },
-  {
-    "id": "photo-18",
-    "image": "../assets/seed/projects/photo-18.jpg",
-    "alt": "Bedroom wardrobe with open display shelves",
-    "order": 21
-  },
-  {
-    "id": "photo-28",
-    "image": "../assets/seed/projects/photo-28.jpg",
-    "alt": "Close-up of a decorative jali skylight panel",
-    "order": 22
-  },
-  {
-    "id": "photo-5",
-    "image": "../assets/seed/projects/photo-5.jpg",
-    "alt": "Bright white room corner with a ceiling skylight",
-    "order": 23
-  },
-  {
-    "id": "photo-1",
-    "image": "../assets/seed/projects/photo-1.jpg",
-    "alt": "Bedroom with marble-look floor tiles and a large window",
-    "order": 24
-  },
-  {
-    "id": "photo-23",
-    "image": "../assets/seed/projects/photo-23.jpg",
-    "alt": "Bedroom with a full-height wardrobe beside the door",
-    "order": 25
-  },
-  {
-    "id": "photo-7",
-    "image": "../assets/seed/projects/photo-7.jpg",
-    "alt": "Bathroom with patterned grey wall tiles and wall-hung toilet",
-    "order": 26
-  },
-  {
-    "id": "photo-36",
-    "image": "../assets/seed/projects/photo-36.jpg",
-    "alt": "Bedroom with wooden wardrobe and window",
-    "order": 27
-  },
-  {
-    "id": "photo-33",
-    "image": "../assets/seed/projects/photo-33.jpg",
-    "alt": "Decorative jali window panel set in a white wall",
-    "order": 28
-  },
-  {
-    "id": "photo-6",
-    "image": "../assets/seed/projects/photo-6.jpg",
-    "alt": "Dark wood main door in a white entrance passage",
-    "order": 29
-  },
-  {
-    "id": "photo-14",
-    "image": "../assets/seed/projects/photo-14.jpg",
-    "alt": "Room with window grills looking out over open land",
-    "order": 30
-  },
-  {
-    "id": "photo-11",
-    "image": "../assets/seed/projects/photo-11.jpg",
-    "alt": "Room with a dark wood door and grilled window",
-    "order": 31
-  },
-  {
-    "id": "photo-22",
-    "image": "../assets/seed/projects/photo-22.jpg",
-    "alt": "Empty room with a grilled window, ready to move in",
-    "order": 32
-  }
-]
+{
+  "items": [
+    {
+      "id": "photo-15",
+      "image": "../assets/seed/projects/photo-15.jpg",
+      "alt": "Kitchen with marble-look floor tiles and full-height cabinets",
+      "order": 1
+    },
+    {
+      "id": "photo-34",
+      "image": "../assets/seed/projects/photo-34.jpg",
+      "alt": "Bathroom with blue marble-look tiles and wall-mounted toilet",
+      "order": 2
+    },
+    {
+      "id": "photo-2",
+      "image": "../assets/seed/projects/photo-2.jpg",
+      "alt": "Bedroom wardrobe with sliding glass-and-laminate shutters",
+      "order": 3
+    },
+    {
+      "id": "photo-26",
+      "image": "../assets/seed/projects/photo-26.jpg",
+      "alt": "Staircase with dark granite steps and steel railing",
+      "order": 4
+    },
+    {
+      "id": "photo-30",
+      "image": "../assets/seed/projects/photo-30.jpg",
+      "alt": "Built-in shelving with warm LED strip lights",
+      "order": 5
+    },
+    {
+      "id": "photo-25",
+      "image": "../assets/seed/projects/photo-25.jpg",
+      "alt": "White terrace with pergola and coconut trees beyond",
+      "order": 6
+    },
+    {
+      "id": "photo-24",
+      "image": "../assets/seed/projects/photo-24.jpg",
+      "alt": "Stairwell with a jali skylight and steel railing",
+      "order": 7
+    },
+    {
+      "id": "photo-12",
+      "image": "../assets/seed/projects/photo-12.jpg",
+      "alt": "Bathroom with blue marble-look wall tiles",
+      "order": 8
+    },
+    {
+      "id": "photo-3",
+      "image": "../assets/seed/projects/photo-3.jpg",
+      "alt": "Pooja unit with a carved jali door above a wooden cabinet",
+      "order": 9
+    },
+    {
+      "id": "photo-13",
+      "image": "../assets/seed/projects/photo-13.jpg",
+      "alt": "Kitchen with dark and white modular cabinets",
+      "order": 10
+    },
+    {
+      "id": "photo-27",
+      "image": "../assets/seed/projects/photo-27.jpg",
+      "alt": "Bathroom with dark marble-look wall tiles and glass partition",
+      "order": 11
+    },
+    {
+      "id": "photo-35",
+      "image": "../assets/seed/projects/photo-35.jpg",
+      "alt": "Sliding wardrobe with glossy cream and bronze panels",
+      "order": 12
+    },
+    {
+      "id": "photo-9",
+      "image": "../assets/seed/projects/photo-9.jpg",
+      "alt": "Terrace with red clay tiles and a view over the neighbourhood",
+      "order": 13
+    },
+    {
+      "id": "photo-29",
+      "image": "../assets/seed/projects/photo-29.jpg",
+      "alt": "Hall with glossy floor tiles and wide windows",
+      "order": 14
+    },
+    {
+      "id": "photo-10",
+      "image": "../assets/seed/projects/photo-10.jpg",
+      "alt": "Staircase seen from above with steel railing",
+      "order": 15
+    },
+    {
+      "id": "photo-8",
+      "image": "../assets/seed/projects/photo-8.jpg",
+      "alt": "Full-height beige wardrobe with a built-in mirror",
+      "order": 16
+    },
+    {
+      "id": "photo-32",
+      "image": "../assets/seed/projects/photo-32.jpg",
+      "alt": "Bathroom with blue tiles, counter basin and wall-hung toilet",
+      "order": 17
+    },
+    {
+      "id": "photo-20",
+      "image": "../assets/seed/projects/photo-20.jpg",
+      "alt": "Bedroom with glass doors opening to a balcony",
+      "order": 18
+    },
+    {
+      "id": "photo-16",
+      "image": "../assets/seed/projects/photo-16.jpg",
+      "alt": "Kitchen with dark granite counter and wall cabinets",
+      "order": 19
+    },
+    {
+      "id": "photo-37",
+      "image": "../assets/seed/projects/photo-37.jpg",
+      "alt": "Bedroom with wall-mounted TV unit and wooden door",
+      "order": 20
+    },
+    {
+      "id": "photo-18",
+      "image": "../assets/seed/projects/photo-18.jpg",
+      "alt": "Bedroom wardrobe with open display shelves",
+      "order": 21
+    },
+    {
+      "id": "photo-28",
+      "image": "../assets/seed/projects/photo-28.jpg",
+      "alt": "Close-up of a decorative jali skylight panel",
+      "order": 22
+    },
+    {
+      "id": "photo-5",
+      "image": "../assets/seed/projects/photo-5.jpg",
+      "alt": "Bright white room corner with a ceiling skylight",
+      "order": 23
+    },
+    {
+      "id": "photo-1",
+      "image": "../assets/seed/projects/photo-1.jpg",
+      "alt": "Bedroom with marble-look floor tiles and a large window",
+      "order": 24
+    },
+    {
+      "id": "photo-23",
+      "image": "../assets/seed/projects/photo-23.jpg",
+      "alt": "Bedroom with a full-height wardrobe beside the door",
+      "order": 25
+    },
+    {
+      "id": "photo-7",
+      "image": "../assets/seed/projects/photo-7.jpg",
+      "alt": "Bathroom with patterned grey wall tiles and wall-hung toilet",
+      "order": 26
+    },
+    {
+      "id": "photo-36",
+      "image": "../assets/seed/projects/photo-36.jpg",
+      "alt": "Bedroom with wooden wardrobe and window",
+      "order": 27
+    },
+    {
+      "id": "photo-33",
+      "image": "../assets/seed/projects/photo-33.jpg",
+      "alt": "Decorative jali window panel set in a white wall",
+      "order": 28
+    },
+    {
+      "id": "photo-6",
+      "image": "../assets/seed/projects/photo-6.jpg",
+      "alt": "Dark wood main door in a white entrance passage",
+      "order": 29
+    },
+    {
+      "id": "photo-14",
+      "image": "../assets/seed/projects/photo-14.jpg",
+      "alt": "Room with window grills looking out over open land",
+      "order": 30
+    },
+    {
+      "id": "photo-11",
+      "image": "../assets/seed/projects/photo-11.jpg",
+      "alt": "Room with a dark wood door and grilled window",
+      "order": 31
+    },
+    {
+      "id": "photo-22",
+      "image": "../assets/seed/projects/photo-22.jpg",
+      "alt": "Empty room with a grilled window, ready to move in",
+      "order": 32
+    }
+  ]
+}

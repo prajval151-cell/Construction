@@ -1,40 +1,247 @@
 {
-  "_note": "Inside-your-home explorer. Until the AI cutaway render exists (VIDEO_PROMPTS.md Scene 2), the built-in sample floor plan is shown. To use a render: put it in src/assets/explorer/, set `image` to its path (e.g. ../assets/explorer/cutaway.jpg) and move each room's x/y (percent from left/top) onto the right spot. `finishImages` (optional) maps package id to an interior render for the finish picker (Scene 4). `match` lists which package spec lines appear for a room: group + the start of the line's label.",
   "headline": "Make it yours.",
   "image": null,
   "finishImages": {},
   "rooms": [
-    { "id": "living", "label": "Living", "x": 25, "y": 27, "match": [
-      { "group": "Flooring", "key": "Living" }, { "group": "Doors & Windows", "key": "Main Door" },
-      { "group": "Electrical", "key": "Living Room" }, { "group": "Painting", "key": "Wall Painting" },
-      { "group": "Structure", "key": "Ceiling Height" } ] },
-    { "id": "dining", "label": "Dining", "x": 60, "y": 27, "match": [
-      { "group": "Tiles & Faucets", "key": "Dining" }, { "group": "Electrical", "key": "Dining" } ] },
-    { "id": "kitchen", "label": "Kitchen", "x": 85, "y": 20, "match": [
-      { "group": "Tiles & Faucets", "key": "Kitchen" }, { "group": "Tiles & Faucets", "key": "Sink Faucet" },
-      { "group": "Flooring", "key": "Living" }, { "group": "Electrical", "key": "Kitchen" } ] },
-    { "id": "bedroom", "label": "Bedroom", "x": 20, "y": 73, "match": [
-      { "group": "Flooring", "key": "Living" }, { "group": "Doors & Windows", "key": "Room Doors" },
-      { "group": "Doors & Windows", "key": "Windows" }, { "group": "Electrical", "key": "Bedroom" },
-      { "group": "Electrical", "key": "AC Points" } ] },
-    { "id": "bathroom", "label": "Bathroom", "x": 46, "y": 62, "match": [
-      { "group": "Tiles & Faucets", "key": "Wall Tile" }, { "group": "Tiles & Faucets", "key": "Bath" },
-      { "group": "Tiles & Faucets", "key": "Plumbing" }, { "group": "Doors & Windows", "key": "Bathroom Door" },
-      { "group": "Electrical", "key": "Bathroom" } ] },
-    { "id": "pooja", "label": "Pooja", "x": 46, "y": 86, "match": [
-      { "group": "Electrical", "key": "Pooja" } ] },
-    { "id": "staircase", "label": "Staircase", "x": 64, "y": 73, "match": [
-      { "group": "Flooring", "key": "Staircase" }, { "group": "Doors & Windows", "key": "Staircase Railing" } ] },
-    { "id": "terrace", "label": "Terrace", "x": 64, "y": 56, "match": [
-      { "group": "Flooring", "key": "Terrace" }, { "group": "Structure", "key": "Parapet" },
-      { "group": "Tiles & Faucets", "key": "Overhead Tank" }, { "group": "Tiles & Faucets", "key": "RCC Overhead Tank" },
-      { "group": "Tiles & Faucets", "key": "Solar" }, { "group": "Doors & Windows", "key": "Balcony Railing" } ] },
-    { "id": "electrical", "label": "Electrical panel", "x": 8, "y": 50, "match": [
-      { "group": "Electrical", "key": "Wires" }, { "group": "Electrical", "key": "Switches" },
-      { "group": "Electrical", "key": "Electricity Panel" }, { "group": "Electrical", "key": "Points" } ] },
-    { "id": "bedroom-2", "label": "Bedroom 2", "x": 85, "y": 73, "match": [
-      { "group": "Flooring", "key": "Living" }, { "group": "Doors & Windows", "key": "Room Doors" },
-      { "group": "Doors & Windows", "key": "Windows" }, { "group": "Electrical", "key": "Bedroom" },
-      { "group": "Electrical", "key": "AC Points" }, { "group": "Electrical", "key": "Balconies" } ] }
+    {
+      "id": "living",
+      "label": "Living",
+      "x": 25,
+      "y": 27,
+      "match": [
+        {
+          "group": "Flooring",
+          "key": "Living"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Main Door"
+        },
+        {
+          "group": "Electrical",
+          "key": "Living Room"
+        },
+        {
+          "group": "Painting",
+          "key": "Wall Painting"
+        },
+        {
+          "group": "Structure",
+          "key": "Ceiling Height"
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "label": "Dining",
+      "x": 60,
+      "y": 27,
+      "match": [
+        {
+          "group": "Tiles & Faucets",
+          "key": "Dining"
+        },
+        {
+          "group": "Electrical",
+          "key": "Dining"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "x": 85,
+      "y": 20,
+      "match": [
+        {
+          "group": "Tiles & Faucets",
+          "key": "Kitchen"
+        },
+        {
+          "group": "Tiles & Faucets",
+          "key": "Sink Faucet"
+        },
+        {
+          "group": "Flooring",
+          "key": "Living"
+        },
+        {
+          "group": "Electrical",
+          "key": "Kitchen"
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "label": "Bedroom",
+      "x": 20,
+      "y": 73,
+      "match": [
+        {
+          "group": "Flooring",
+          "key": "Living"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Room Doors"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Windows"
+        },
+        {
+          "group": "Electrical",
+          "key": "Bedroom"
+        },
+        {
+          "group": "Electrical",
+          "key": "AC Points"
+        }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "label": "Bathroom",
+      "x": 46,
+      "y": 62,
+      "match": [
+        {
+          "group": "Tiles & Faucets",
+          "key": "Wall Tile"
+        },
+        {
+          "group": "Tiles & Faucets",
+          "key": "Bath"
+        },
+        {
+          "group": "Tiles & Faucets",
+          "key": "Plumbing"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Bathroom Door"
+        },
+        {
+          "group": "Electrical",
+          "key": "Bathroom"
+        }
+      ]
+    },
+    {
+      "id": "pooja",
+      "label": "Pooja",
+      "x": 46,
+      "y": 86,
+      "match": [
+        {
+          "group": "Electrical",
+          "key": "Pooja"
+        }
+      ]
+    },
+    {
+      "id": "staircase",
+      "label": "Staircase",
+      "x": 64,
+      "y": 73,
+      "match": [
+        {
+          "group": "Flooring",
+          "key": "Staircase"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Staircase Railing"
+        }
+      ]
+    },
+    {
+      "id": "terrace",
+      "label": "Terrace",
+      "x": 64,
+      "y": 56,
+      "match": [
+        {
+          "group": "Flooring",
+          "key": "Terrace"
+        },
+        {
+          "group": "Structure",
+          "key": "Parapet"
+        },
+        {
+          "group": "Tiles & Faucets",
+          "key": "Overhead Tank"
+        },
+        {
+          "group": "Tiles & Faucets",
+          "key": "RCC Overhead Tank"
+        },
+        {
+          "group": "Tiles & Faucets",
+          "key": "Solar"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Balcony Railing"
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "label": "Electrical panel",
+      "x": 8,
+      "y": 50,
+      "match": [
+        {
+          "group": "Electrical",
+          "key": "Wires"
+        },
+        {
+          "group": "Electrical",
+          "key": "Switches"
+        },
+        {
+          "group": "Electrical",
+          "key": "Electricity Panel"
+        },
+        {
+          "group": "Electrical",
+          "key": "Points"
+        }
+      ]
+    },
+    {
+      "id": "bedroom-2",
+      "label": "Bedroom 2",
+      "x": 85,
+      "y": 73,
+      "match": [
+        {
+          "group": "Flooring",
+          "key": "Living"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Room Doors"
+        },
+        {
+          "group": "Doors & Windows",
+          "key": "Windows"
+        },
+        {
+          "group": "Electrical",
+          "key": "Bedroom"
+        },
+        {
+          "group": "Electrical",
+          "key": "AC Points"
+        },
+        {
+          "group": "Electrical",
+          "key": "Balconies"
+        }
+      ]
+    }
   ]
 }

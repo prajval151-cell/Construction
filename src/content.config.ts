@@ -58,17 +58,17 @@ const testimonials = defineCollection({
 });
 
 const steps = defineCollection({
-  loader: file('src/content/steps.json'),
+  loader: file('src/content/steps.json', { parser: (text) => JSON.parse(text).items }),
   schema: ({ image }) => z.object({ order: z.number(), title: z.string(), text: z.string(), image: image() }),
 });
 
 const partners = defineCollection({
-  loader: file('src/content/partners.json'),
+  loader: file('src/content/partners.json', { parser: (text) => JSON.parse(text).items }),
   schema: ({ image }) => z.object({ kind: z.enum(['bank', 'client']), name: z.string(), logo: image() }),
 });
 
 const gallery = defineCollection({
-  loader: file('src/content/gallery.json'),
+  loader: file('src/content/gallery.json', { parser: (text) => JSON.parse(text).items }),
   schema: ({ image }) => z.object({ image: image(), alt: z.string(), order: z.number().default(999) }),
 });
 

@@ -27,7 +27,6 @@
       "label": "Safe Money Transaction"
     }
   ],
-  "_note": "WhatsApp number and email are still TODO: the live site shows neither. Confirm which phone number takes WhatsApp. heroTotalDays: how many days a typical build takes; the hero shows a 'Day N' counter once this is set (null hides it).",
   "phoneAlt": "+91 89393 43994",
   "addresses": [
     {

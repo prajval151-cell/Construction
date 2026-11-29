@@ -16,7 +16,7 @@ The owner (non-developer) must be able to update prices, packages, photos, video
 | "3D" build scenes | **Canvas image-sequence scrubbing** (AI video → WebP frames) | Looks photoreal, runs on cheap phones, no WebGL needed |
 | Optional true 3D | React Three Fiber (phase 2 only, desktop only) | Only if budget allows |
 | CMS (self-maintained) | **Decap CMS** at `/admin` (git-based, free) | Owner edits in a browser form |
-| Hosting | **Netlify** (free tier) + Netlify Identity for admin login | Works natively with Decap |
+| Hosting | **Netlify** (free tier); admin login via **GitHub through Netlify OAuth** (decided 2026-11-29, instead of Netlify Identity, which Netlify is phasing out) | Works natively with Decap |
 | Leads | Netlify Forms → email + Google Sheet (via Zapier/Apps Script) + WhatsApp click-to-chat | No backend to maintain |
 | Analytics | GA4 + Meta Pixel (for their Instagram ads) | |
 
@@ -110,7 +110,7 @@ Rates (from the live site, stored in `calculator.json`): sump ₹24/L, septic �
 5. Projects listing + project pages + lightbox + before/after.
 6. Preloader + `ScrollSequence` component with placeholder frames → real frames when videos are ready. Hero (stage rail, Day counter) + How It Works (horizontal on desktop).
 7. Floor-plan draw + cutaway explorer with hotspots + finish picker. Time-lapse crossfade + day-to-night slider.
-8. Decap CMS `/admin` + Netlify Identity; write `ADMIN_GUIDE.md` (screenshots-style steps in simple English for the owner).
+8. Decap CMS `/admin` + GitHub login via Netlify OAuth (see `docs/LAUNCH.md`); write `ADMIN_GUIDE.md` (screenshots-style steps in simple English for the owner).
 9. SEO, analytics, performance pass, Instagram-browser testing.
 10. Domain switch: point aaravconstructioncompany.com DNS to Netlify, keep old site backup.
 11. (Optional, desktop only) R3F phase 2 pieces listed above.

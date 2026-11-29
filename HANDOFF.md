@@ -18,15 +18,14 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 
 - **Milestone 5**: `Projects.astro` (status filter appears once there are ongoing projects; featured before/after 19 → 4; project cards; day-to-night 21 → 31; "Inside the homes" masonry gallery of 32 interior photos), `BeforeAfter.astro` (wipe by default, `fade` available), `Gallery.astro` (native `<dialog>` lightbox: arrows, swipe, Esc), `/projects/[slug]`. Two projects in `src/content/projects/`; titles are descriptive because names, locations and sizes are still unknown.
 
+- **Milestone 6 (part 2)**: `HowItWorks.astro`, pinned horizontal scroll on desktop (section height = track overflow + viewport), stacked cards on phones / reduced motion.
+- **Hero switch-over ready**: `scripts/update-hero.sh phone.mp4 [desktop.mp4]` makes both frame sets, writes the six-stage `scenes/hero.json` and switches desktop to full-bleed. Dry-run tested with the interim clip.
+- **Milestone 7 (works without renders)**: `Explorer.astro`, a sample plan that draws itself on scroll, room hotspots plus a room list, package chips, and a bottom sheet / side panel showing each package's spec lines per room (mapping in `src/content/explorer.json`). Setting `image` / `finishImages` there switches to the AI cutaway and finish renders.
+- **Milestone 8 (built, login untested)**: Decap CMS at `/admin` (`public/admin/config.yml`, pinned decap-cms@3.17.3), GitHub backend via Netlify OAuth. `steps`/`partners`/`gallery` JSON are now `{ "items": [...] }` (the loader unwraps them). Developer notes moved to `docs/DATA_NOTES.md`. `ADMIN_GUIDE.md` (owner) + `docs/LAUNCH.md` (Netlify, OAuth, forms, domain).
+- `/about` page built from `src/content/about.md`.
+
 ## Next
-- **Milestone 6 (part 2)**: How It Works as a pinned horizontal scroll on desktop, stacked cards on mobile.
-- **Milestone 7**: floor-plan draw + cutaway explorer + finish picker (needs the AI cutaway/finish renders from VIDEO_PROMPTS.md Scenes 2 and 4).
-
-## Not yet done / blocked
-- Not deployed to Netlify yet.
-- WhatsApp number and email are `TODO` in `src/content/settings.json`.
-- AI build videos for the hero not made yet (see `VIDEO_PROMPTS.md`).
-
-## Commands
-- `npm install` then `npm run dev` (http://localhost:4321)
-- `npm run build` runs `astro check` and then the build
+- Owner/dev: follow `docs/LAUNCH.md` (deploy, OAuth, collaborators, form email). Then test one save in /admin end to end.
+- When AI assets exist: `scripts/update-hero.sh`; explorer renders into `src/assets/explorer/` + `explorer.json`.
+- Milestone 7 remainder: time-lapse crossfade (needs 5 matching shots of one plot).
+- Milestone 9: SEO (LocalBusiness schema, OG image), GA4 + Meta Pixel, Lighthouse, Instagram in-app browser test.

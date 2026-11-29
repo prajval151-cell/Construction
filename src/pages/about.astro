@@ -1,9 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { Content } from '../content/about.md';
+import settings from '../content/settings.json';
+import aboutImg from '../assets/seed/projects/photo-21.jpg';
+import nightImg from '../assets/seed/projects/photo-31.jpg';
 ---
-<Base title="About | Aarav Construction Company">
-  <section class="bg-charcoal px-4 pb-16 pt-32 text-white sm:px-6">
-    <div class="mx-auto max-w-4xl"><h1 class="text-5xl">About</h1></div>
+<Base title="About Aarav Construction Company | House Builders in Tamil Nadu" description="Aarav Construction Company builds homes across Tamil Nadu, with offices in Sirkazhi and Porur, Chennai. Transparent packages, 400+ quality checks and safe, milestone-based payments.">
+  <section class="bg-charcoal px-4 pb-20 pt-32 text-white sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange">About us</p>
+      <h1 class="mt-4 max-w-4xl text-5xl leading-[1.05] sm:text-7xl">We build homes <em class="italic text-orange">people move into.</em></h1>
+      <dl class="mt-12 grid max-w-3xl grid-cols-3 gap-6 border-t border-white/15 pt-6">
+        {settings.stats.map((s) => (
+          <div class="flex flex-col">
+            <dt class="order-2 mt-1 text-xs text-white/70 sm:text-sm">{s.label}</dt>
+            <dd class="font-display text-3xl sm:text-5xl"><span data-count={s.value}>{s.value}</span>{s.suffix}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </section>
-  <section class="px-4 py-16 sm:px-6"><div class="mx-auto max-w-4xl text-muted">Content arrives in a later milestone.</div></section>
+
+  <section class="px-4 py-20 sm:px-6">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div class="space-y-5 text-lg leading-relaxed text-ink/85 [&_p]:max-w-xl"><Content /></div>
+      <div class="relative">
+        <Image src={aboutImg} alt="An Aarav-built home on the family's housewarming day" widths={[480, 800, 1100]} sizes="(min-width: 1024px) 45vw, 92vw" class="aspect-[4/5] w-full rounded-3xl object-cover" />
+        <Image src={nightImg} alt="The same home lit up at night" widths={[240, 400]} sizes="200px" class="absolute -bottom-8 -left-4 hidden aspect-[4/5] w-44 rounded-2xl object-cover ring-8 ring-bone sm:block" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="text-4xl text-charcoal">Where to find us</h2>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2" role="list">
+        {settings.addresses.map((a) => (
+          <li class="rounded-3xl bg-bone p-8">
+            <p class="font-display text-2xl text-charcoal">{a.label}</p>
+            <p class="mt-3 text-ink/80">{a.lines.map((l) => <>{l}<br /></>)}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/contact" data-magnetic class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:bg-charcoal hover:text-white">Book a free site visit</a>
+        <a href="/#projects" class="rounded-full border border-charcoal px-7 py-3.5 font-semibold text-charcoal hover:bg-charcoal hover:text-white">See our projects</a>
+      </div>
+    </div>
+  </section>
 </Base>
