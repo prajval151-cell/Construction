@@ -10,9 +10,10 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 - **Milestone 3**: `src/components/sections/` Packages (4 cards + "Compare all": sticky-header table on desktop, accordion on phones; rows aligned by `buildComparison` in `src/lib/packages.ts`), Services (snap-scroll cards), Trust (banks, clients, rental/resale banner; testimonials render once files exist), Contact (Netlify Forms `site-visit`, prefilled from `?package=`; hidden `estimate` field ready for the calculator). Pages: `/packages/[slug]` with Product schema, `/contact`, `/thanks`.
 - Palette switched to charcoal / off-white / orange (`src/styles/global.css`). `text-orange-dark` is the orange for text on light backgrounds (AA).
 
+- **Milestone 4**: `src/components/sections/Calculator.astro` (vanilla TS, no React). Floors drive per-floor area inputs; live total + itemised breakdown in Indian format; "Send on WhatsApp" builds a prefilled message (falls back to /contact while `whatsapp` is TODO); "Get exact quote" stores the summary in `sessionStorage['aarav-estimate']` and the contact form attaches it. Tested: G+1, 1200+1000 sq ft, 6000 L sump, 3000 L septic, 140×5 ft wall on Builders Choice = ₹42,15,800.
+
 ## Next
-- **Milestone 4**: cost calculator (`src/content/calculator.json`). On "Get exact quote", save the estimate text in `sessionStorage['aarav-estimate']` and go to `/contact`: the form already picks it up.
-- Then milestone 5 (projects) per CLAUDE.md §9.
+- **Milestone 5**: projects listing + project pages + lightbox + before/after. Needs project details from the owner (see `docs/CONTENT_NOTES.md` #7); until then build with the 8 gallery photos.
 
 ## Not yet done / blocked
 - Not deployed to Netlify yet.

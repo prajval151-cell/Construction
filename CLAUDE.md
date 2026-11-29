@@ -85,7 +85,7 @@ The owner chose to **keep this spec's stack and content** and add the phone-frie
 ## 6. Cost calculator (replicate current logic, make it editable)
 Inputs: No. of floors (Ground, G+1, G+2, G+3), Package (4 options), built-up area per floor (sqft), RCC water sump (litres; hint "a 4-member family needs ~6000 L"), septic tank (litres), compound wall (length × height ft).
 Total = Σ(area per floor × package rate) + sump litres × sumpRate + septic litres × septicRate + (wall length × height × wallRate).
-**Rates for sump, septic and compound wall are unknown — ask the owner; store in `calculator.json`.** Show itemised breakdown + "Approximate estimate, final quote after site visit" note. Format in Indian numbering (₹12,34,567).
+Rates (from the live site, stored in `calculator.json`): sump ₹24/L, septic ₹18/L, compound wall ₹400 per sq ft of wall. Floors go up to G+6, as on the live site. Show itemised breakdown + "Approximate estimate, final quote after site visit" note. Format in Indian numbering (₹12,34,567).
 
 ## 7. Design direction
 - Mood: premium, warm, trustworthy, local (Tamil Nadu homes, not Dubai towers).

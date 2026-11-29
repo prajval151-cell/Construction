@@ -1,0 +1,199 @@
+---
+import calc from '../../content/calculator.json';
+import settings from '../../content/settings.json';
+import { getPackages } from '../../lib/packages';
+import { rupees } from '../../lib/format';
+
+const pkgs = await getPackages();
+const config = {
+  packages: pkgs.map((p) => ({ id: p.id, name: p.data.name, rate: p.data.pricePerSqft })),
+  floors: calc.floors,
+  sumpRate: calc.sumpRatePerLitre,
+  septicRate: calc.septicRatePerLitre,
+  wallRate: calc.wallRatePerSqft,
+  whatsapp: settings.whatsapp,
+};
+const field = 'w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-ink focus:border-orange-dark focus:outline-none focus:ring-2 focus:ring-orange/40';
+const label = 'mb-1.5 block text-sm font-medium text-charcoal';
+const hint = 'mt-1 text-xs text-muted';
+---
+<section id="calculator" class="scroll-mt-20 bg-white px-4 py-24 sm:px-6" aria-labelledby="calc-title">
+  <div class="mx-auto max-w-7xl">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange-dark">Cost calculator</p>
+      <h2 id="calc-title" class="mt-3 text-4xl leading-tight text-charcoal sm:text-6xl">What will <em class="italic">your home</em> cost?</h2>
+      <p class="mt-4 text-muted">Enter your plan. The estimate updates as you type.</p>
+    </div>
+
+    <div class="mt-12 grid gap-8 lg:grid-cols-[1.1fr_1fr]" data-calc>
+      <script type="application/json" data-calc-config set:html={JSON.stringify(config)} />
+
+      <!-- Inputs -->
+      <form class="grid gap-6 rounded-3xl bg-bone p-6 sm:p-8" onsubmit="return false" aria-label="Your plan">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="calc-floors" class={label}>No. of floors</label>
+            <select id="calc-floors" class={field} data-floors>
+              {calc.floors.map((f) => <option value={f.value}>{f.label}</option>)}
+            </select>
+          </div>
+          <div>
+            <label for="calc-package" class={label}>Package</label>
+            <select id="calc-package" class={field} data-package>
+              {pkgs.map((p) => <option value={p.id} selected={p.data.highlight}>{p.data.name}, {rupees(p.data.pricePerSqft)}/sq ft</option>)}
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class={label}>Built-up area per floor (sq ft)</legend>
+          <div class="grid gap-3 sm:grid-cols-2" data-area-list></div>
+          <template data-area-template>
+            <div>
+              <label class="mb-1 block text-xs text-muted" data-area-label></label>
+              <input type="number" inputmode="numeric" min="0" step="10" class={field} placeholder="e.g. 1200" data-area />
+            </div>
+          </template>
+        </fieldset>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="calc-sump" class={label}>RCC water sump (litres)</label>
+            <input id="calc-sump" type="number" inputmode="numeric" min="0" step="500" class={field} placeholder="6000" data-sump aria-describedby="calc-sump-hint" />
+            <p id="calc-sump-hint" class={hint}>{calc.sumpHint}</p>
+          </div>
+          <div>
+            <label for="calc-septic" class={label}>Septic tank (litres)</label>
+            <input id="calc-septic" type="number" inputmode="numeric" min="0" step="500" class={field} placeholder="e.g. 3000" data-septic />
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class={label}>Compound wall (feet)</legend>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="calc-wall-l" class="mb-1 block text-xs text-muted">Length</label>
+              <input id="calc-wall-l" type="number" inputmode="numeric" min="0" class={field} placeholder="e.g. 140" data-wall-length />
+            </div>
+            <div>
+              <label for="calc-wall-h" class="mb-1 block text-xs text-muted">Height</label>
+              <input id="calc-wall-h" type="number" inputmode="numeric" min="0" step="0.5" class={field} placeholder="e.g. 5" data-wall-height />
+            </div>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- Result -->
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <div class="overflow-hidden rounded-3xl bg-charcoal text-white shadow-2xl">
+          <div class="p-6 sm:p-8">
+            <p class="text-sm text-white/70">Estimated total</p>
+            <p class="mt-1 font-display text-5xl text-orange sm:text-6xl" data-total aria-live="polite">₹0</p>
+            <p class="mt-2 text-xs text-white/60">{calc.disclaimer}</p>
+          </div>
+          <table class="w-full text-sm">
+            <caption class="sr-only">Estimate breakdown</caption>
+            <thead class="bg-white/5 text-left text-xs uppercase tracking-wider text-white/60">
+              <tr><th scope="col" class="px-6 py-3 sm:px-8">Item</th><th scope="col" class="px-2 py-3 text-right">Qty × rate</th><th scope="col" class="px-6 py-3 text-right sm:px-8">Cost</th></tr>
+            </thead>
+            <tbody data-breakdown class="divide-y divide-white/10"></tbody>
+          </table>
+          <div class="grid gap-3 p-6 sm:grid-cols-2 sm:p-8">
+            <a href="#" target="_blank" rel="noopener" class="flex items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-center text-sm font-semibold text-ink hover:brightness-95" data-share-whatsapp>Send this estimate on WhatsApp</a>
+            <a href="/contact" class="flex items-center justify-center rounded-full bg-orange px-5 py-3 text-center text-sm font-semibold text-ink hover:bg-white" data-get-quote>Get exact quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface Config {
+    packages: { id: string; name: string; rate: number }[];
+    floors: { value: number; label: string }[];
+    sumpRate: number; septicRate: number; wallRate: number; whatsapp: string;
+  }
+  const FLOOR_NAMES = ['Ground floor', 'First floor', 'Second floor', 'Third floor', 'Fourth floor', 'Fifth floor', 'Sixth floor'];
+  const fmt = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
+  const rs = (n: number) => `₹${fmt.format(Math.round(n))}`;
+  const num = (el: HTMLInputElement | null) => Math.max(0, Number(el?.value) || 0);
+
+  const root = document.querySelector<HTMLElement>('[data-calc]');
+  if (root) {
+    const cfg: Config = JSON.parse(root.querySelector('[data-calc-config]')!.textContent!);
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s)!;
+    const floorsSel = $<HTMLSelectElement>('[data-floors]');
+    const pkgSel = $<HTMLSelectElement>('[data-package]');
+    const areaList = $<HTMLElement>('[data-area-list]');
+    const tpl = $<HTMLTemplateElement>('[data-area-template]');
+    const totalEl = $<HTMLElement>('[data-total]');
+    const tbody = $<HTMLElement>('[data-breakdown]');
+    const waBtn = $<HTMLAnchorElement>('[data-share-whatsapp]');
+    const quoteBtn = $<HTMLAnchorElement>('[data-get-quote]');
+
+    // Preselect a package from ?package= (links from package cards)
+    const want = new URLSearchParams(location.search).get('package');
+    if (want && cfg.packages.some((p) => p.id === want)) pkgSel.value = want;
+
+    const renderAreas = () => {
+      const count = Number(floorsSel.value) + 1;
+      const old = [...areaList.querySelectorAll<HTMLInputElement>('[data-area]')].map((i) => i.value);
+      areaList.replaceChildren();
+      for (let i = 0; i < count; i++) {
+        const node = tpl.content.cloneNode(true) as DocumentFragment;
+        const input = node.querySelector<HTMLInputElement>('[data-area]')!;
+        const lab = node.querySelector<HTMLLabelElement>('[data-area-label]')!;
+        input.id = `calc-area-${i}`;
+        lab.htmlFor = input.id;
+        lab.textContent = FLOOR_NAMES[i] ?? `Floor ${i}`;
+        input.value = old[i] ?? '';
+        areaList.append(node);
+      }
+    };
+
+    let lastSummary = '';
+    const update = () => {
+      const pkg = cfg.packages.find((p) => p.id === pkgSel.value) ?? cfg.packages[0];
+      const areas = [...areaList.querySelectorAll<HTMLInputElement>('[data-area]')].map(num);
+      const sump = num($('[data-sump]')), septic = num($('[data-septic]'));
+      const wl = num($('[data-wall-length]')), wh = num($('[data-wall-height]'));
+
+      const rows: { item: string; qty: string; cost: number }[] = [];
+      areas.forEach((a, i) => a > 0 && rows.push({ item: FLOOR_NAMES[i] ?? `Floor ${i}`, qty: `${fmt.format(a)} sq ft × ${rs(pkg.rate)}`, cost: a * pkg.rate }));
+      if (sump) rows.push({ item: 'Water sump', qty: `${fmt.format(sump)} L × ${rs(cfg.sumpRate)}`, cost: sump * cfg.sumpRate });
+      if (septic) rows.push({ item: 'Septic tank', qty: `${fmt.format(septic)} L × ${rs(cfg.septicRate)}`, cost: septic * cfg.septicRate });
+      if (wl && wh) rows.push({ item: 'Compound wall', qty: `${fmt.format(wl)} × ${wh} ft × ${rs(cfg.wallRate)}`, cost: wl * wh * cfg.wallRate });
+      const total = rows.reduce((s, r) => s + r.cost, 0);
+
+      totalEl.textContent = rs(total);
+      tbody.replaceChildren(
+        ...(rows.length ? rows : [{ item: 'Enter your built-up area to start', qty: '', cost: 0 }]).map((r) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class="px-6 py-3 sm:px-8"></td><td class="px-2 py-3 text-right text-white/60 text-xs"></td><td class="px-6 py-3 text-right sm:px-8"></td>`;
+          tr.children[0].textContent = r.item;
+          tr.children[1].textContent = r.qty;
+          tr.children[2].textContent = r.cost ? rs(r.cost) : '';
+          return tr;
+        }),
+      );
+
+      const lines = rows.map((r) => `• ${r.item}: ${r.qty} = ${rs(r.cost)}`);
+      lastSummary = `${pkg.name} package, ${floorsSel.selectedOptions[0].text}. ${rows.map((r) => `${r.item} ${rs(r.cost)}`).join(', ')}. Total ${rs(total)}`;
+      const msg = `Hi Aarav Construction, I used your cost calculator.\nPackage: ${pkg.name} (${rs(pkg.rate)}/sq ft)\nFloors: ${floorsSel.selectedOptions[0].text}\n${lines.join('\n')}\nEstimated total: ${rs(total)}\nPlease share an exact quote.`;
+      const digits = cfg.whatsapp.replace(/\D/g, '');
+      waBtn.href = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : `/contact?package=${pkg.id}`;
+      if (!digits) waBtn.removeAttribute('target');
+      quoteBtn.href = `/contact?package=${pkg.id}`;
+      const disabled = total === 0;
+      [waBtn, quoteBtn].forEach((b) => { b.toggleAttribute('aria-disabled', disabled); b.classList.toggle('opacity-50', disabled); b.classList.toggle('pointer-events-none', disabled); });
+    };
+
+    quoteBtn.addEventListener('click', () => { try { sessionStorage.setItem('aarav-estimate', lastSummary); } catch {} });
+    floorsSel.addEventListener('change', () => { renderAreas(); update(); });
+    root.addEventListener('input', update);
+    root.addEventListener('change', update);
+    renderAreas();
+    update();
+  }
+</script>
