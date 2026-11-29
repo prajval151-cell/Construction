@@ -5,7 +5,10 @@ import { whatsappHref } from '../../scripts/contact';
 
 const frameAt = (p: number) => `${scene.framesPath}/frame-${String(Math.round(p * (scene.frameCount - 1)) + 1).padStart(4, '0')}.${scene.ext}`;
 const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays ?? null;
-const cfg = { path: scene.framesPath, count: scene.frameCount, ext: scene.ext, stages: scene.stages, totalDays };
+type FrameSet = { framesPath: string; frameCount: number; ext: string };
+const desktop = (scene as { desktop?: FrameSet | null }).desktop ?? null;
+const full = (scene as { layout?: string }).layout === 'full' && desktop;
+const cfg = { path: scene.framesPath, count: scene.frameCount, ext: scene.ext, desktop, stages: scene.stages, totalDays };
 ---
 <section id="hero" class="relative h-[320svh] bg-charcoal text-white motion-reduce:h-auto" aria-labelledby="hero-title" data-hero>
   <script type="application/json" data-hero-config set:html={JSON.stringify(cfg)} />
@@ -15,13 +18,14 @@ const cfg = { path: scene.framesPath, count: scene.frameCount, ext: scene.ext, s
     <div class="mx-auto grid h-full max-w-7xl lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16 lg:px-6">
 
       <!-- Canvas: full-bleed on phones, a tall framed panel on desktop -->
-      <div class="absolute inset-0 lg:relative lg:order-2 lg:flex lg:items-center">
-        <div class="relative h-full w-full overflow-hidden lg:h-[82svh] lg:rounded-[2rem] lg:shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] lg:ring-1 lg:ring-white/10">
+      <div class:list={['absolute inset-0', !full && 'lg:relative lg:order-2 lg:flex lg:items-center']}>
+        <div class:list={['relative h-full w-full overflow-hidden', !full && 'lg:h-[82svh] lg:rounded-[2rem] lg:shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] lg:ring-1 lg:ring-white/10']}>
           <img src={scene.poster} alt="" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
           <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={scene.alt} data-hero-canvas></canvas>
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal from-15% via-charcoal/60 to-charcoal/40 lg:from-charcoal/60 lg:from-0% lg:via-transparent lg:to-transparent" aria-hidden="true"></div>
+          {full && <div class="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-charcoal/90 via-charcoal/45 to-transparent lg:block" aria-hidden="true"></div>}
           <!-- Desktop: glass stage card on the image -->
-          <div class="absolute inset-x-5 bottom-5 hidden rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md lg:block" data-stage-card>
+          <div class:list={['absolute hidden rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md lg:block', full ? 'bottom-8 right-24 w-96' : 'inset-x-5 bottom-5']} data-stage-card>
             <p class="text-xs font-semibold uppercase tracking-[0.25em] text-orange" data-stage-label>{scene.stages[0].label}</p>
             <p class="mt-1 text-sm text-white/85" data-stage-text>{scene.stages[0].text}</p>
           </div>
@@ -109,6 +113,7 @@ const cfg = { path: scene.framesPath, count: scene.frameCount, ext: scene.ext, s
   if (hero && !reduced) {
     const cfg = JSON.parse(hero.querySelector('[data-hero-config]')!.textContent!) as {
       path: string; count: number; ext: string; totalDays: number | null;
+      desktop: { framesPath: string; frameCount: number; ext: string } | null;
       stages: { at: number; label: string; title: string; text: string }[];
     };
     const q = <T extends Element = HTMLElement>(s: string) => hero.querySelector<T>(s);
@@ -116,7 +121,11 @@ const cfg = { path: scene.framesPath, count: scene.frameCount, ext: scene.ext, s
 
     const seq = new ScrollSequence({
       canvas: q<HTMLCanvasElement>('[data-hero-canvas]')!,
-      path: cfg.path, count: cfg.count, ext: cfg.ext, eager: 10,
+      // Desktop gets the 16:9 set when one exists (CLAUDE.md §5); phones always get the 9:16 set.
+      ...(cfg.desktop && matchMedia('(min-width: 1024px)').matches
+        ? { path: cfg.desktop.framesPath, count: cfg.desktop.frameCount, ext: cfg.desktop.ext }
+        : { path: cfg.path, count: cfg.count, ext: cfg.ext }),
+      eager: 10,
       onLoadProgress: (l, t) => window.dispatchEvent(new CustomEvent('hero:frames', { detail: l / t })),
     });
     seq.ready.then(() => window.dispatchEvent(new CustomEvent('hero:ready')));
