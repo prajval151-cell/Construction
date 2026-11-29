@@ -1,0 +1,146 @@
+---
+/**
+ * "Step inside": the finished house from the hero zooms in through the gate, then each room
+ * fills the screen in turn with a slow scroll-driven push-in, while the copy explains what that
+ * room gets in each package (straight from the package specs).
+ * A room with `video` frames plays its time-lapse instead of the photo.
+ */
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import explorer from '../../content/explorer.json';
+import build from '../../content/scenes/build3d.json';
+import { getPackages, splitItem } from '../../lib/packages';
+import { rupees } from '../../lib/format';
+
+const pkgs = await getPackages();
+const defaultPkg = pkgs.find((p) => p.data.highlight)?.id ?? pkgs[0].id;
+const rooms = (await getCollection('tour')).sort((a, b) => a.data.order - b.data.order);
+const video = (build as { video?: { framesPath: string; frameCount: number; ext: string } }).video;
+const houseFrame = video ? `${video.framesPath}/frame-${String(video.frameCount).padStart(4, '0')}.${video.ext}` : null;
+
+const specsFor = (roomId: string) => {
+  const r = explorer.rooms.find((x) => x.id === roomId);
+  return pkgs.map((p) => {
+    const lines: { k: string; v: string }[] = [];
+    for (const m of r?.match ?? []) {
+      for (const item of p.data.specs.find((g) => g.group === m.group)?.items ?? []) {
+        const { key, value } = splitItem(item);
+        if (key.toLowerCase().startsWith(m.key.toLowerCase()) && !lines.some((l) => l.k === key)) lines.push({ k: key, v: value });
+      }
+    }
+    return { id: p.id, lines: lines.slice(0, 5) };
+  });
+};
+const scenes = await Promise.all(rooms.map(async (r, i) => ({
+  ...r.data,
+  id: r.id,
+  n: i + 1,
+  src: [(await getImage({ src: r.data.image, width: 900, format: 'webp' })).src, (await getImage({ src: r.data.image, width: 1600, format: 'webp' })).src],
+  specs: specsFor(r.data.room),
+})));
+---
+<section id="inside" aria-labelledby="inside-title" data-tour>
+  <!-- 1. Through the gate -->
+  {houseFrame && (
+    <div class="relative h-[180svh] bg-bone motion-reduce:h-auto" data-step-inside>
+      <div class="sticky top-0 grid h-svh place-items-center overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:py-20">
+        <div class="absolute inset-0 overflow-hidden lg:inset-auto lg:right-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:top-1/2 lg:h-[84svh] lg:w-[47svh] lg:-translate-y-1/2 lg:rounded-[2rem] motion-reduce:hidden" data-door-frame>
+          <img src={houseFrame} alt="" class="h-full w-full origin-[50%_80%] object-cover" data-door-img loading="lazy" />
+        </div>
+        <div class="pointer-events-none absolute inset-0 bg-bone opacity-0" data-door-fade aria-hidden="true"></div>
+        <div class="relative px-4 text-center opacity-0 motion-reduce:opacity-100" data-door-title>
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange-dark">Inside your home</p>
+          <h2 id="inside-title" class="mt-3 text-5xl leading-[1.05] text-charcoal sm:text-7xl">Step <em class="italic">inside.</em></h2>
+          <p class="mx-auto mt-4 max-w-md text-muted">Room by room: what goes into each one, in each package.</p>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- 2. Rooms -->
+  <script type="application/json" data-tour-pkgs set:html={JSON.stringify({ defaultPkg })} />
+  {scenes.map((s) => (
+    <article class="relative h-[200svh] bg-charcoal text-white motion-reduce:h-auto" aria-labelledby={`room-${s.id}`} data-room-scene>
+      <div class="sticky top-0 h-svh overflow-hidden motion-reduce:static motion-reduce:h-auto">
+        <div class="absolute inset-0 overflow-hidden lg:inset-auto lg:right-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:top-1/2 lg:h-[84svh] lg:w-[47svh] lg:-translate-y-1/2 lg:rounded-[2rem] motion-reduce:relative motion-reduce:h-[60svh]">
+          <img src={s.src[0]} srcset={`${s.src[0]} 900w, ${s.src[1]} 1600w`} sizes="(min-width: 1024px) 47svh, 100vw" alt={`${s.title.replace('.', '')} in an Aarav-built home`} loading="lazy"
+               class="h-full w-full object-cover will-change-transform" style={`object-position:${s.focus};transform-origin:${s.focus}`} data-room-img />
+          {s.video && <canvas class="absolute inset-0 h-full w-full" data-room-canvas data-frames={JSON.stringify(s.video)}></canvas>}
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal from-20% via-charcoal/50 via-45% to-transparent to-65% lg:hidden" aria-hidden="true"></div>
+        </div>
+
+        <div class="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 lg:justify-center lg:pb-0 motion-reduce:h-auto motion-reduce:py-10">
+          <div class="lg:max-w-lg" data-room-copy>
+            <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange">Inside · {String(s.n).padStart(2, '0')} / {String(scenes.length).padStart(2, '0')}</p>
+            <h3 id={`room-${s.id}`} class="mt-2 font-display text-[2.6rem] leading-[1.02] sm:text-6xl">{s.title}</h3>
+            <p class="mt-3 hidden max-w-md text-white/75 sm:block">{s.line}</p>
+
+            <div class="mr-14 mt-4 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur-md sm:mr-0 sm:p-4">
+              <div class="flex flex-wrap gap-1" role="radiogroup" aria-label={`Package for the ${s.title.replace('.', '')}`}>
+                {pkgs.map((p) => (
+                  <button type="button" role="radio" aria-checked={p.id === defaultPkg ? 'true' : 'false'} data-tour-pkg={p.id}
+                    class="shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold text-white/70 transition-colors aria-checked:bg-orange aria-checked:text-ink sm:text-xs">{p.data.name}<span class="sr-only">, {rupees(p.data.pricePerSqft)} per sq ft</span></button>
+                ))}
+              </div>
+              {s.specs.map((sp) => (
+                <dl class="mt-3 grid gap-x-3 gap-y-1.5 text-[12px] sm:grid-cols-[auto_1fr] sm:text-sm" data-tour-specs={sp.id} hidden={sp.id !== defaultPkg}>
+                  {sp.lines.length ? sp.lines.map((l) => (<><dt class="font-semibold text-white">{l.k}</dt><dd class="-mt-1 text-white/75 sm:mt-0">{l.v}</dd></>))
+                    : <dd class="text-white/70">Standard as per package. Ask us for details.</dd>}
+                </dl>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  ))}
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const root = document.querySelector<HTMLElement>('[data-tour]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (root) {
+    // Package choice is shared by every room
+    const pick = (id: string) => {
+      root.querySelectorAll<HTMLElement>('[data-tour-pkg]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.tourPkg === id)));
+      root.querySelectorAll<HTMLElement>('[data-tour-specs]').forEach((d) => (d.hidden = d.dataset.tourSpecs !== id));
+    };
+    root.querySelectorAll<HTMLElement>('[data-tour-pkg]').forEach((b) => b.addEventListener('click', () => pick(b.dataset.tourPkg!)));
+
+    if (!reduced) {
+      // Through the gate: zoom into the finished house, fade to the page colour, "Step inside."
+      const door = root.querySelector<HTMLElement>('[data-step-inside]');
+      if (door) {
+        const img = door.querySelector<HTMLElement>('[data-door-img]')!, fade = door.querySelector<HTMLElement>('[data-door-fade]')!, title = door.querySelector<HTMLElement>('[data-door-title]')!;
+        ScrollTrigger.create({ trigger: door, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: ({ progress: p }) => {
+          img.style.transform = `scale(${1 + 3.2 * p * p})`;
+          fade.style.opacity = String(Math.min(1, Math.max(0, (p - 0.45) / 0.3)));
+          title.style.opacity = String(Math.min(1, Math.max(0, (p - 0.6) / 0.25)));
+          title.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, (p - 0.6) / 0.25))) * 24}px)`;
+        } });
+      }
+      // Rooms: slow push-in on the photo (or play the room's time-lapse), copy rises in
+      root.querySelectorAll<HTMLElement>('[data-room-scene]').forEach((scene) => {
+        const img = scene.querySelector<HTMLElement>('[data-room-img]')!, copy = scene.querySelector<HTMLElement>('[data-room-copy]')!;
+        const canvas = scene.querySelector<HTMLCanvasElement>('[data-room-canvas]');
+        let seq: { setProgress(p: number): void } | null = null;
+        if (canvas) import('../../scripts/scroll-sequence').then(({ ScrollSequence }) => {
+          const f = JSON.parse(canvas.dataset.frames!);
+          seq = new ScrollSequence({ canvas, path: f.framesPath, count: f.frameCount, ext: f.ext, eager: 8 });
+        });
+        ScrollTrigger.create({ trigger: scene, start: 'top bottom', end: 'bottom bottom', scrub: true, onUpdate: ({ progress: p }) => {
+          img.style.transform = `scale(${1.02 + 0.16 * p})`;
+          const t = Math.min(1, Math.max(0, (p - 0.35) / 0.25));
+          copy.style.opacity = String(t);
+          copy.style.transform = `translateY(${(1 - t) * 40}px)`;
+          seq?.setProgress(Math.min(1, Math.max(0, (p - 0.5) / 0.5)));
+        } });
+        copy.style.opacity = '0';
+      });
+    }
+  }
+</script>

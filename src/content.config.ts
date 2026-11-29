@@ -72,4 +72,13 @@ const gallery = defineCollection({
   schema: ({ image }) => z.object({ image: image(), alt: z.string(), order: z.number().default(999) }),
 });
 
-export const collections = { packages, services, projects, testimonials, steps, partners, gallery };
+const tour = defineCollection({
+  loader: file('src/content/tour.json', { parser: (text) => JSON.parse(text).items }),
+  schema: ({ image }) => z.object({
+    room: z.string(), order: z.number(), title: z.string(), line: z.string(), image: image(), focus: z.string().default('50% 50%'),
+    // Optional: a room time-lapse turned into frames (scripts/make-frames.sh). Replaces the photo when set.
+    video: z.object({ framesPath: z.string(), frameCount: z.number(), ext: z.string().default('webp') }).optional(),
+  }),
+});
+
+export const collections = { tour, packages, services, projects, testimonials, steps, partners, gallery };

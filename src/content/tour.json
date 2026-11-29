@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "id": "living",    "room": "living",    "order": 1, "title": "The living room.", "line": "Where the family gathers. Marble-look floors, a teak main door, light from every side.", "image": "../assets/seed/projects/photo-37.jpg", "focus": "60% 55%" },
+    { "id": "kitchen",   "room": "kitchen",   "order": 2, "title": "The kitchen.",      "line": "Granite counters, a steel sink and every power point you need for hob, chimney and RO.", "image": "../assets/seed/projects/photo-15.jpg", "focus": "50% 60%" },
+    { "id": "bedroom",   "room": "bedroom",   "order": 3, "title": "The bedroom.",      "line": "Calm, cool and wired for comfort, with an AC point in every bedroom.", "image": "../assets/seed/projects/photo-35.jpg", "focus": "50% 45%" },
+    { "id": "bathroom",  "room": "bathroom",  "order": 4, "title": "The bathroom.",     "line": "Wall tiles up to the ceiling, wall-hung fittings and plumbing you never have to think about.", "image": "../assets/seed/projects/photo-34.jpg", "focus": "50% 50%" },
+    { "id": "pooja",     "room": "pooja",     "order": 5, "title": "The pooja room.",   "line": "A quiet corner, finished with care.", "image": "../assets/seed/projects/photo-3.jpg", "focus": "45% 45%" },
+    { "id": "staircase", "room": "staircase", "order": 6, "title": "The staircase.",    "line": "Granite steps and a railing built to last.", "image": "../assets/seed/projects/photo-10.jpg", "focus": "50% 50%" },
+    { "id": "terrace",   "room": "terrace",   "order": 7, "title": "The terrace.",      "line": "Waterproofed, with a parapet, an overhead tank and room to breathe.", "image": "../assets/seed/projects/photo-25.jpg", "focus": "40% 50%" }
+  ]
+}

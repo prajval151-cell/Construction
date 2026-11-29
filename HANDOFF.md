@@ -28,6 +28,9 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 
 - **Realistic hero footage**: `assets-src/1-build-9x16.mp4` (not committed; made with Canva's Locked Transformation from photo #4) → `public/frames/build/` (96 frames, 720w, 4.8 MB). `Hero3D.astro` plays these frames with `ScrollSequence` whenever `scenes/build3d.json` has a `video` block (stage timings in `video.stageAt`); remove that block to fall back to the procedural Three.js house. Desktop shows the upright clip as a tall panel beside the copy. Further footage to make is listed in `docs/ASSET_PROMPTS.md`.
 
+- **Step inside + room tour** (`Tour.astro`, data in `src/content/tour.json`): after the hero, the last build frame zooms through the gate to "Step inside.", then 7 pinned room scenes (living, kitchen, bedroom, bathroom, pooja, staircase, terrace) with a scroll push-in on real photos and per-package spec lines (room → spec mapping reused from `explorer.json`; package choice shared across rooms). Give a room a `video` block (frames from `make-frames.sh`) and it plays the time-lapse instead. `Explorer.astro` (plan + hotspots) is no longer on the home page but is kept.
+- Canva: monthly AI limit reached after the hero clip (resets about 2026-12-01). Room clips were not generated. Room photo uploads already in Canva: kitchen MAHcSuCoKMM, bedroom MAHcSktdDEA, bathroom MAHcSjRkzSo, staircase MAHcSpdYhu8.
+
 ## Next
 - Owner/dev: follow `docs/LAUNCH.md` (deploy, OAuth, collaborators, form email). Then test one save in /admin end to end.
 - When AI assets exist: `scripts/update-hero.sh`; explorer renders into `src/assets/explorer/` + `explorer.json`.
