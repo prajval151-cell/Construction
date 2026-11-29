@@ -11,22 +11,22 @@ const nav = [
 <header class="fixed inset-x-0 top-0 z-50 transition-colors duration-300" data-header>
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="/" class="font-display text-lg font-semibold text-white sm:text-xl" aria-label={`${settings.companyName} home`}>
-      Aarav<span class="text-amber">.</span> <span class="hidden sm:inline font-sans text-xs font-medium uppercase tracking-[0.2em] text-white/70">Construction</span>
+      Aarav<span class="text-orange">.</span> <span class="hidden sm:inline font-sans text-xs font-medium uppercase tracking-[0.2em] text-white/70">Construction</span>
     </a>
     <nav class="hidden lg:block" aria-label="Main">
       <ul class="flex items-center gap-7 text-sm font-medium text-white/85">
-        {nav.map((n) => <li><a class="hover:text-amber transition-colors" href={n.href}>{n.label}</a></li>)}
+        {nav.map((n) => <li><a class="hover:text-orange transition-colors" href={n.href}>{n.label}</a></li>)}
       </ul>
     </nav>
     <div class="flex items-center gap-2">
-      <a href="/contact" data-magnetic class="whitespace-nowrap rounded-full bg-amber px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-white transition-colors">Get Free Estimate</a>
+      <a href="/contact" data-magnetic class="whitespace-nowrap rounded-full bg-orange px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-white transition-colors">Get Free Estimate</a>
       <button type="button" class="lg:hidden rounded-full p-2 text-white" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
         <span class="sr-only">Open menu</span>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
-  <nav id="mobile-nav" class="hidden lg:hidden bg-navy-deep/95 backdrop-blur" aria-label="Mobile">
+  <nav id="mobile-nav" class="hidden lg:hidden bg-charcoal-deep/95 backdrop-blur" aria-label="Mobile">
     <ul class="flex flex-col px-4 pb-4 text-white">
       {nav.map((n) => <li><a class="block py-3 border-b border-white/10" href={n.href}>{n.label}</a></li>)}
       <li><a class="block py-3" href="/contact">Contact</a></li>
@@ -37,7 +37,7 @@ const nav = [
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
   const menu = document.getElementById('mobile-nav')!;
-  const onScroll = () => header.classList.toggle('bg-navy/95', window.scrollY > 40 || !menu.classList.contains('hidden'));
+  const onScroll = () => header.classList.toggle('bg-charcoal/95', window.scrollY > 40 || !menu.classList.contains('hidden'));
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   toggle.addEventListener('click', () => {

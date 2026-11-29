@@ -54,6 +54,18 @@ Known packages (verify against live site):
 8. **Trust strip.** Banking partners, client logos, "We also do Property Rental & Resale" banner, testimonials carousel.
 9. **Contact / Book a site visit.** Name, Mobile, Location, Plot size (optional), Package interest (optional). Floating WhatsApp + Call buttons on every page.
 
+### Merged additions (from `docs/3D_PROMPT_REFERENCE.md`, decided 2026-11-29)
+The owner chose to **keep this spec's stack and content** and add the phone-friendly ideas from the 3D prompt. Placement:
+- **Preloader**: blueprint grid lines draw themselves into the logo with a 0–100% counter, then lift away. Under 1.5 s, skipped on repeat visits and for reduced motion.
+- **Hero**: a stage rail (Plot · Footing · Frame · Walls · Roof · Home) and a **"Day" counter** tied to scrub progress (`day = round(1 + progress × (totalDays − 1))`, totalDays in `settings.json`), with glass caption cards.
+- **Floor plan draw**: an SVG plan outline draws itself on scroll (stroke-dashoffset), then room labels and dimensions fade in. Sits before the cutaway explorer.
+- **Finish picker** = the cutaway's package toggle: chips crossfade the interior render per package (the "Make it yours." headline).
+- **Time-lapse crossfade**: the same plot in 5 images (land → footing → frame → finished → night) crossfading on scroll, inside Projects. Per-project before/after slider as already planned.
+- **Day-to-night slider** on the featured finished home (golden hour → windows light up).
+- **How It Works** becomes a pinned horizontal scroll on desktop, stacked cards on mobile.
+- **Phase 2, desktop only, optional**: real-time 3D in React Three Fiber (crane lowering a letter of the logo, a building assembling floor by floor, a truck/container fly-through transition, tower floor picker). Never loaded on phones or with reduced motion.
+- Not adopted: Next.js/Vercel, hand-edited JSON instead of the CMS, generic services list, ambient sound.
+
 ### Other pages
 - `/projects/[slug]` — gallery (lightbox, swipe), video, before/after, details, CTA
 - `/packages/[slug]` — full spec page per package (good for SEO + sharing on WhatsApp)
@@ -77,10 +89,11 @@ Total = Σ(area per floor × package rate) + sump litres × sumpRate + septic li
 
 ## 7. Design direction
 - Mood: premium, warm, trustworthy, local (Tamil Nadu homes, not Dubai towers).
-- Palette (until brand colours arrive): deep navy `#16324F` (matches their current buttons), warm sand `#EFE6D8`, concrete grey `#8A8D91`, accent safety-amber `#E8A23A`, near-black `#111418`.
+- Palette (decided 2026-11-29): **two warm colours plus neutrals.** Charcoal `#111111` (dark sections, text), warm off-white `#EFEBE4` (page background), concrete grey `#8A8D91` (muted text, lines), and **one accent: safety orange `#E8833A`**, used only for CTAs, progress lines and highlights. Restraint reads as premium.
 - Type: a serif display (e.g. "Fraunces" or "Playfair Display") for headlines, "Inter" for body.
 - Big imagery, generous spacing, short headlines per stage ("Built from open ground." "Steel set with care." "Walls that last." "Ready to welcome you home.").
-- Micro-interactions: magnetic CTA buttons, counters, image reveal masks. Nothing that blocks reading on mobile.
+- Micro-interactions: magnetic CTA buttons, counters, image reveal masks, line-by-line headline reveals, underline-draw link hovers. Desktop only: custom dot+ring cursor, subtle film grain/vignette on dark sections. Nothing that blocks reading on mobile.
+- Glassmorphism cards (blur, thin border, soft shadow) for text that sits over scenes. Thin orange scroll-progress line at the top of the page.
 
 ## 8. Performance, SEO, accessibility
 - Lighthouse mobile ≥ 85 performance, ≥ 95 accessibility/SEO.
@@ -95,11 +108,12 @@ Total = Σ(area per floor × package rate) + sump litres × sumpRate + septic li
 3. Static sections: Packages (cards + compare), Services, Trust, Contact form (Netlify Forms).
 4. Cost calculator.
 5. Projects listing + project pages + lightbox + before/after.
-6. `ScrollSequence` component with placeholder frames → real frames when videos are ready. Hero + How It Works.
-7. Cutaway explorer with hotspots.
+6. Preloader + `ScrollSequence` component with placeholder frames → real frames when videos are ready. Hero (stage rail, Day counter) + How It Works (horizontal on desktop).
+7. Floor-plan draw + cutaway explorer with hotspots + finish picker. Time-lapse crossfade + day-to-night slider.
 8. Decap CMS `/admin` + Netlify Identity; write `ADMIN_GUIDE.md` (screenshots-style steps in simple English for the owner).
 9. SEO, analytics, performance pass, Instagram-browser testing.
 10. Domain switch: point aaravconstructioncompany.com DNS to Netlify, keep old site backup.
+11. (Optional, desktop only) R3F phase 2 pieces listed above.
 
 ## 10. Open questions for the owner (Aarav)
 - Logo files (SVG/PNG) and brand colours

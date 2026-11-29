@@ -6,27 +6,27 @@ const year = new Date().getFullYear();
 <footer class="bg-ink text-white/75">
   <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
     <div>
-      <p class="font-display text-2xl text-white">Aarav<span class="text-amber">.</span></p>
+      <p class="font-display text-2xl text-white">Aarav<span class="text-orange">.</span></p>
       <p class="mt-3 max-w-xs text-sm">Homes built with care in Tamil Nadu, from open ground to your first evening in.</p>
     </div>
     <div class="text-sm">
       <h2 class="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white">Reach us</h2>
       <ul class="space-y-2">
-        {isSet(settings.phone) && <li><a class="hover:text-amber" href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a></li>}
-        {isSet(settings.email) && <li><a class="hover:text-amber" href={`mailto:${settings.email}`}>{settings.email}</a></li>}
-        {settings.phoneAlt && <li><a class="hover:text-amber" href={`tel:${settings.phoneAlt.replace(/\s/g, '')}`}>{settings.phoneAlt}</a></li>}
+        {isSet(settings.phone) && <li><a class="hover:text-orange" href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a></li>}
+        {isSet(settings.email) && <li><a class="hover:text-orange" href={`mailto:${settings.email}`}>{settings.email}</a></li>}
+        {settings.phoneAlt && <li><a class="hover:text-orange" href={`tel:${settings.phoneAlt.replace(/\s/g, '')}`}>{settings.phoneAlt}</a></li>}
         {settings.addresses.map((a) => <li><span class="text-white">{a.label}:</span> {a.lines.join(', ')}</li>)}
-        {settings.social.instagram && <li><a class="hover:text-amber" href={settings.social.instagram} rel="noopener" target="_blank">Instagram</a></li>}
-        <li><a class="hover:text-amber" href="/contact">Book a site visit</a></li>
+        {settings.social.instagram && <li><a class="hover:text-orange" href={settings.social.instagram} rel="noopener" target="_blank">Instagram</a></li>}
+        <li><a class="hover:text-orange" href="/contact">Book a site visit</a></li>
       </ul>
     </div>
     <div class="text-sm">
       <h2 class="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white">Explore</h2>
       <ul class="space-y-2">
-        <li><a class="hover:text-amber" href="/#packages">Packages</a></li>
-        <li><a class="hover:text-amber" href="/#projects">Projects</a></li>
-        <li><a class="hover:text-amber" href="/about">About</a></li>
-        <li><a class="hover:text-amber" href="/privacy">Privacy</a></li>
+        <li><a class="hover:text-orange" href="/#packages">Packages</a></li>
+        <li><a class="hover:text-orange" href="/#projects">Projects</a></li>
+        <li><a class="hover:text-orange" href="/about">About</a></li>
+        <li><a class="hover:text-orange" href="/privacy">Privacy</a></li>
       </ul>
     </div>
   </div>
