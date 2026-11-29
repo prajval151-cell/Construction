@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import settings from '../content/settings.json';
+import { whatsappHref } from '../scripts/contact';
+const sections = [
+  ['how-it-works', 'How It Works', 'Milestone 6'],
+  ['inside', 'Inside your home', 'Milestone 7'],
+  ['packages', 'Packages', 'Milestone 3'],
+  ['calculator', 'Cost calculator', 'Milestone 4'],
+  ['projects', 'Projects', 'Milestone 5'],
+  ['services', 'Services', 'Milestone 3'],
+  ['trust', 'Partners & testimonials', 'Milestone 3'],
+  ['contact', 'Book a site visit', 'Milestone 3'],
+];
+---
+<Base>
+  <!-- Hero: static placeholder until ScrollSequence lands in milestone 6 -->
+  <section class="relative grid min-h-svh place-items-center overflow-hidden bg-gradient-to-b from-navy-deep via-navy to-[#2b4a68] px-4 text-center text-white">
+    <div class="max-w-3xl pt-20">
+      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-amber">House construction in Chennai</p>
+      <h1 class="text-5xl leading-[1.05] sm:text-7xl" data-reveal>Built from open ground.</h1>
+      <p class="mx-auto mt-6 max-w-xl text-base text-white/80 sm:text-lg" data-reveal>Watch your home take shape, from the first footing to the first evening in.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal>
+        <a href="/contact" data-magnetic class="rounded-full bg-amber px-7 py-3.5 font-semibold text-ink hover:bg-white transition-colors">Get Free Estimate</a>
+        <a href={whatsappHref()} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10">Chat on WhatsApp</a>
+      </div>
+      <dl class="mt-16 grid grid-cols-3 gap-4 border-t border-white/15 pt-8">
+        {settings.stats.map((s) => (
+          <div>
+            <dt class="sr-only">{s.label}</dt>
+            <dd class="font-display text-3xl sm:text-5xl"><span data-count={s.value}>{s.value}</span>{s.suffix}</dd>
+            <dd class="mt-1 text-xs text-white/70 sm:text-sm">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  {sections.map(([id, title, ms], i) => (
+    <section id={id} class:list={['scroll-mt-20 px-4 py-24 sm:px-6', i % 2 ? 'bg-white' : 'bg-sand']}>
+      <div class="mx-auto max-w-7xl" data-reveal>
+        <h2 class="text-4xl text-navy sm:text-5xl">{title}</h2>
+        <p class="mt-3 text-concrete">Coming in {ms}.</p>
+      </div>
+    </section>
+  ))}
+</Base>

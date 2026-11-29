@@ -1,0 +1,16 @@
+{
+  "_note": "PLACEHOLDER values marked TODO must be replaced with the owner's real details (CLAUDE.md §10). Will be editable in /admin from milestone 8.",
+  "companyName": "Aarav Construction Company",
+  "tagline": "Built from open ground.",
+  "phone": "TODO",
+  "whatsapp": "TODO",
+  "email": "TODO",
+  "address": "TODO",
+  "social": { "instagram": "", "facebook": "", "youtube": "" },
+  "whatsappMessage": "Hi Aarav Construction, I'd like a free estimate for building my home.",
+  "stats": [
+    { "value": 25, "suffix": "+", "label": "Homes delivered" },
+    { "value": 400, "suffix": "+", "label": "Quality checks" },
+    { "value": 100, "suffix": "%", "label": "Safe money transaction" }
+  ]
+}
