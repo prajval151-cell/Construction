@@ -34,6 +34,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body class="min-h-svh flex flex-col">
     <a href="#main" class="skip-link">Skip to content</a>
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-orange" style="transform:scaleX(0)" aria-hidden="true" data-scroll-progress></div>
     <Header />
     <main id="main" class="flex-1"><slot /></main>
     <Footer />

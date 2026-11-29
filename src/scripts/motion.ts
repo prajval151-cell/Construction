@@ -43,3 +43,16 @@ document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
     onUpdate: () => { el.textContent = String(Math.round(obj.v)); },
   });
 });
+
+// Thin orange scroll-progress line at the top of every page
+const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+if (bar) {
+  let ticking = false;
+  const set = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(set); } }, { passive: true });
+  set();
+}

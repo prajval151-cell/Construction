@@ -12,6 +12,10 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 
 - **Milestone 4**: `src/components/sections/Calculator.astro` (vanilla TS, no React). Floors drive per-floor area inputs; live total + itemised breakdown in Indian format; "Send on WhatsApp" builds a prefilled message (falls back to /contact while `whatsapp` is TODO); "Get exact quote" stores the summary in `sessionStorage['aarav-estimate']` and the contact form attaches it. Tested: G+1, 1200+1000 sq ft, 6000 L sump, 3000 L septic, 140×5 ft wall on Builders Choice = ₹42,15,800.
 
+- **Milestone 6 (part 1)**: `Preloader.astro` (blueprint draw, ≤1.5 s, once per session), `Hero.astro` + `src/scripts/scroll-sequence.ts` (canvas scrub, sticky 320svh, stage rail, swapping headlines, glass card on desktop, stats at the end, reduced-motion stills), orange scroll-progress line in `Base.astro`. **Interim frames** in `public/frames/hero/` are made from real photos 19 → 17 → 4 (the same house going up); config in `src/content/scenes/hero.json`. Swap in the AI clip later with `scripts/make-frames.sh`. Day counter shows once `heroTotalDays` is set in settings.
+- All 37 live-site gallery photos are in `src/assets/seed/projects/`. Photos 21 (day, housewarming) and 31 (night) are the same house: use them for the day-to-night slider. 19 (under construction) → 4 (finished) is a real before/after.
+- Tailwind v4 note: `scale-x-*` classes use the CSS `scale` property, so JS that sets `style.transform` must not also have a `scale-*` class.
+
 ## Next
 - **Milestone 5**: projects listing + project pages + lightbox + before/after. Needs project details from the owner (see `docs/CONTENT_NOTES.md` #7); until then build with the 8 gallery photos.
 

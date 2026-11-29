@@ -1,0 +1,63 @@
+---
+// Blueprint preloader (CLAUDE.md §4 merged additions). Home page only.
+// Shows at most ~1.5 s, once per browser session, never with reduced motion.
+const grid = Array.from({ length: 9 }, (_, i) => i * 12.5);
+---
+<div class="preloader fixed inset-0 z-[90] grid place-items-center bg-charcoal text-white" aria-hidden="true" data-preloader>
+  <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 100 100" fill="none">
+    {grid.map((v, i) => <line x1={v} y1="0" x2={v} y2="100" class="bp-line" style={`--d:${i * 40}ms`} stroke="rgba(255,255,255,0.07)" stroke-width="0.15" vector-effect="non-scaling-stroke" pathLength="1" />)}
+    {grid.map((v, i) => <line x1="0" y1={v} x2="100" y2={v} class="bp-line" style={`--d:${i * 40 + 120}ms`} stroke="rgba(255,255,255,0.07)" stroke-width="0.15" vector-effect="non-scaling-stroke" pathLength="1" />)}
+  </svg>
+  <div class="relative flex flex-col items-center">
+    <svg width="112" height="112" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="6" width="88" height="88" class="bp-draw" pathLength="1" style="--d:150ms" />
+      <path d="M24 82 L50 20 L76 82" class="bp-draw" pathLength="1" style="--d:450ms" />
+      <path d="M36 82 L50 48 L64 82" class="bp-draw text-orange" stroke="currentColor" pathLength="1" style="--d:650ms" />
+    </svg>
+    <p class="mt-6 font-display text-xl tracking-[0.35em]">AARAV</p>
+    <p class="mt-2 font-sans text-xs tabular-nums tracking-[0.3em] text-white/50"><span data-preload-count>0</span>%</p>
+  </div>
+</div>
+
+<style>
+  .bp-line, .bp-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bp 0.9s cubic-bezier(.6,0,.2,1) var(--d) forwards; }
+  @keyframes bp { to { stroke-dashoffset: 0; } }
+  .preloader { transition: transform 0.8s cubic-bezier(.7,0,.2,1), opacity 0.8s; }
+  .preloader.is-done { transform: translateY(-100%); opacity: 0.6; }
+  :global(html[data-skip-preloader]) .preloader { display: none; }
+  @media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
+</style>
+
+<script is:inline>
+  // Runs before paint: skip on repeat visits within the session.
+  try { if (sessionStorage.getItem('aarav-preloaded')) document.documentElement.setAttribute('data-skip-preloader', ''); } catch (e) {}
+</script>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-preloader]');
+  const skip = document.documentElement.hasAttribute('data-skip-preloader') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !skip) {
+    const count = el.querySelector('[data-preload-count]')!;
+    const start = performance.now();
+    let framesP = 0, ready = false, shown = 0;
+    addEventListener('hero:frames', (e) => { framesP = (e as CustomEvent<number>).detail; });
+    addEventListener('hero:ready', () => { ready = true; });
+    const MIN = 900, MAX = 1500;
+    const tick = (t: number) => {
+      const elapsed = t - start;
+      // Real progress (first frames) blended with time, so it never stalls past MAX.
+      const target = Math.max(Math.min(elapsed / MAX, 1), ready ? 1 : Math.min(framesP * 4, 0.95));
+      shown += (Math.min(target, elapsed / MIN) - shown) * 0.2;
+      count.textContent = String(Math.round(shown * 100));
+      if ((ready && elapsed > MIN && shown > 0.985) || elapsed > MAX) {
+        count.textContent = '100';
+        el.classList.add('is-done');
+        try { sessionStorage.setItem('aarav-preloaded', '1'); } catch {}
+        setTimeout(() => el.remove(), 900);
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  } else el?.remove();
+</script>

@@ -1,0 +1,15 @@
+{
+  "_note": "INTERIM scene built from real Aarav photos 19 -> 17 -> 4 (same house). Replace with the AI build video (VIDEO_PROMPTS.md Scene 1): run scripts/make-frames.sh, then update framesPath/frameCount/stages. The stage rail and headlines come from `stages`; `at` is the scroll progress (0-1) where each stage starts.",
+  "name": "Hero build sequence",
+  "framesPath": "/frames/hero",
+  "frameCount": 48,
+  "ext": "webp",
+  "poster": "/frames/hero/poster.jpg",
+  "aspect": "9:16",
+  "alt": "An Aarav home going up: brick walls and scaffolding, then plaster and paint, then the finished three-storey house.",
+  "stages": [
+    { "at": 0,    "label": "Walls",     "title": "Walls that last.",            "text": "Red brick, steel and concrete from brands you can name." },
+    { "at": 0.38, "label": "Finishing", "title": "Finished with care.",        "text": "Plaster, putty, paint. 400+ quality checks before handover." },
+    { "at": 0.72, "label": "Home",      "title": "Ready to welcome you home.", "text": "Built from open ground, delivered on a schedule you can track." }
+  ]
+}

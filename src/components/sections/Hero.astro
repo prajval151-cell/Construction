@@ -1,0 +1,173 @@
+---
+import scene from '../../content/scenes/hero.json';
+import settings from '../../content/settings.json';
+import { whatsappHref } from '../../scripts/contact';
+
+const frameAt = (p: number) => `${scene.framesPath}/frame-${String(Math.round(p * (scene.frameCount - 1)) + 1).padStart(4, '0')}.${scene.ext}`;
+const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays ?? null;
+const cfg = { path: scene.framesPath, count: scene.frameCount, ext: scene.ext, stages: scene.stages, totalDays };
+---
+<section id="hero" class="relative h-[320svh] bg-charcoal text-white motion-reduce:h-auto" aria-labelledby="hero-title" data-hero>
+  <script type="application/json" data-hero-config set:html={JSON.stringify(cfg)} />
+
+  <!-- Pinned stage (sticky keeps it simple and solid in the Instagram browser) -->
+  <div class="sticky top-0 h-svh overflow-hidden motion-reduce:hidden">
+    <div class="mx-auto grid h-full max-w-7xl lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16 lg:px-6">
+
+      <!-- Canvas: full-bleed on phones, a tall framed panel on desktop -->
+      <div class="absolute inset-0 lg:relative lg:order-2 lg:flex lg:items-center">
+        <div class="relative h-full w-full overflow-hidden lg:h-[82svh] lg:rounded-[2rem] lg:shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] lg:ring-1 lg:ring-white/10">
+          <img src={scene.poster} alt="" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
+          <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={scene.alt} data-hero-canvas></canvas>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal from-15% via-charcoal/60 to-charcoal/40 lg:from-charcoal/60 lg:from-0% lg:via-transparent lg:to-transparent" aria-hidden="true"></div>
+          <!-- Desktop: glass stage card on the image -->
+          <div class="absolute inset-x-5 bottom-5 hidden rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md lg:block" data-stage-card>
+            <p class="text-xs font-semibold uppercase tracking-[0.25em] text-orange" data-stage-label>{scene.stages[0].label}</p>
+            <p class="mt-1 text-sm text-white/85" data-stage-text>{scene.stages[0].text}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copy -->
+      <div class="relative z-10 flex h-full flex-col justify-end px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 sm:px-6 lg:order-1 lg:justify-center lg:px-0 lg:pb-0">
+        <!-- Stage rail -->
+        <ol class="mb-6 flex gap-2 lg:mb-10" aria-label="Build stages" data-stage-rail>
+          {scene.stages.map((s, i) => (
+            <li class="flex-1 lg:flex-none">
+              <span class="block h-1 w-full overflow-hidden rounded-full bg-white/20 lg:w-24"><span class="block h-full w-full origin-left bg-orange" style="transform:scaleX(0)" data-rail-fill={i}></span></span>
+              <span class="mt-2 block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50 transition-colors" data-rail-label={i}>{s.label}</span>
+            </li>
+          ))}
+          {totalDays && <li class="ml-auto self-end font-display text-2xl text-orange lg:ml-6" aria-hidden="true" data-day>Day 1</li>}
+        </ol>
+
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange">House construction in Chennai &amp; Tamil Nadu</p>
+
+        <div class="relative mt-3 min-h-[8.75rem] sm:min-h-[11rem] lg:min-h-[14rem]">
+          <h1 id="hero-title" class="absolute inset-x-0 top-0 text-[2.6rem] leading-[1.02] transition-[opacity,transform] duration-500 sm:text-7xl" data-intro>
+            Built from <em class="italic text-orange">open ground.</em>
+          </h1>
+          {scene.stages.map((s, i) => (
+            <p class="absolute inset-x-0 top-0 translate-y-6 font-display text-[2.6rem] leading-[1.02] opacity-0 transition-[opacity,transform] duration-500 sm:text-7xl" aria-hidden="true" data-stage-title={i}>{s.title}</p>
+          ))}
+        </div>
+
+        <p class="mt-4 max-w-md text-white/80 lg:hidden" data-stage-text-m>{scene.stages[0].text}</p>
+        <p class="mt-4 hidden max-w-md text-lg text-white/75 lg:block">Watch an Aarav home take shape, from brickwork to the day the family moves in.</p>
+
+        <div class="mt-6 flex flex-wrap gap-3 lg:mt-7">
+          <a href="/contact" data-magnetic class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-white">Get Free Estimate</a>
+          <a href={whatsappHref()} target="_blank" rel="noopener" class="hidden rounded-full border border-white/40 bg-charcoal/30 px-7 py-3.5 font-semibold backdrop-blur hover:bg-white/10 sm:inline-block">Chat on WhatsApp</a>
+        </div>
+
+        <!-- Stats fade in at the end of the build -->
+        <dl class="mt-6 grid grid-cols-3 gap-4 border-t border-white/15 pr-16 pt-5 sm:pr-0 opacity-0 transition-opacity duration-700 lg:mt-12" data-hero-stats>
+          {settings.stats.map((s) => (
+            <div class="flex flex-col">
+              <dt class="order-2 mt-1 text-[11px] text-white/70 sm:text-sm">{s.label}</dt>
+              <dd class="font-display text-3xl sm:text-4xl">{s.value}{s.suffix}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p class="pointer-events-none absolute bottom-3 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-white/50 lg:block" data-scroll-hint>Scroll to build ↓</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reduced motion: no pinning, just the stages as stills -->
+  <div class="hidden px-4 pb-16 pt-28 sm:px-6 motion-reduce:block">
+    <div class="mx-auto max-w-5xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange">House construction in Chennai &amp; Tamil Nadu</p>
+      <p class="mt-3 font-display text-5xl sm:text-7xl" aria-hidden="true">Built from <em class="italic text-orange">open ground.</em></p>
+      <ol class="mt-10 grid gap-6 sm:grid-cols-3">
+        {scene.stages.map((s) => (
+          <li>
+            <img src={frameAt(s.at + (s.at === 0 ? 0 : 0.1))} alt={`${s.label}: ${s.title}`} loading="lazy" class="aspect-[9/16] w-full rounded-2xl object-cover" />
+            <p class="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-orange">{s.label}</p>
+            <p class="mt-1 font-display text-2xl">{s.title}</p>
+            <p class="mt-1 text-sm text-white/75">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/contact" class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink">Get Free Estimate</a>
+        <a href={whatsappHref()} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-7 py-3.5 font-semibold">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { ScrollSequence } from '../../scripts/scroll-sequence';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (hero && !reduced) {
+    const cfg = JSON.parse(hero.querySelector('[data-hero-config]')!.textContent!) as {
+      path: string; count: number; ext: string; totalDays: number | null;
+      stages: { at: number; label: string; title: string; text: string }[];
+    };
+    const q = <T extends Element = HTMLElement>(s: string) => hero.querySelector<T>(s);
+    const qa = <T extends Element = HTMLElement>(s: string) => [...hero.querySelectorAll<T>(s)];
+
+    const seq = new ScrollSequence({
+      canvas: q<HTMLCanvasElement>('[data-hero-canvas]')!,
+      path: cfg.path, count: cfg.count, ext: cfg.ext, eager: 10,
+      onLoadProgress: (l, t) => window.dispatchEvent(new CustomEvent('hero:frames', { detail: l / t })),
+    });
+    seq.ready.then(() => window.dispatchEvent(new CustomEvent('hero:ready')));
+
+    const intro = q('[data-intro]')!;
+    const titles = qa('[data-stage-title]');
+    const fills = qa('[data-rail-fill]');
+    const labels = qa('[data-rail-label]');
+    const stats = q('[data-hero-stats]')!;
+    const hint = q('[data-scroll-hint]');
+    const day = q('[data-day]');
+    const stageLabel = q('[data-stage-label]'), stageText = q('[data-stage-text]'), stageTextM = q('[data-stage-text-m]');
+    let active = -2;
+
+    const show = (el: HTMLElement, on: boolean) => {
+      el.style.opacity = on ? '1' : '0';
+      el.style.transform = on ? 'none' : 'translateY(1.5rem)';
+    };
+
+    const render = (p: number) => {
+      seq.setProgress(p);
+      // The intro headline holds for the first few % of scroll, then stage titles take over.
+      const stage = p < 0.06 ? -1 : cfg.stages.reduce((acc, s, i) => (p >= s.at ? i : acc), 0);
+      if (stage !== active) {
+        active = stage;
+        show(intro, stage === -1);
+        titles.forEach((t, i) => show(t, i === stage));
+        const s = cfg.stages[Math.max(0, stage)];
+        if (stageLabel) stageLabel.textContent = s.label;
+        if (stageText) stageText.textContent = s.text;
+        if (stageTextM) stageTextM.textContent = s.text;
+        labels.forEach((l, i) => l.classList.toggle('text-white', i <= stage));
+      }
+      cfg.stages.forEach((s, i) => {
+        const end = cfg.stages[i + 1]?.at ?? 1;
+        fills[i].style.transform = `scaleX(${Math.min(1, Math.max(0, (p - s.at) / (end - s.at)))})`;
+      });
+      stats.style.opacity = p > 0.86 ? '1' : '0';
+      if (hint) hint.style.opacity = p > 0.03 ? '0' : '1';
+      if (day && cfg.totalDays) {
+        const d = Math.round(1 + p * (cfg.totalDays - 1));
+        day.textContent = d >= cfg.totalDays ? `Day ${d} · Handover` : `Day ${d}`;
+      }
+    };
+
+    ScrollTrigger.create({
+      trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true,
+      onUpdate: (st) => render(st.progress),
+    });
+    render(0);
+  } else {
+    window.dispatchEvent(new CustomEvent('hero:ready'));
+  }
+</script>
