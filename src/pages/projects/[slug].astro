@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { getProjects, getGallery } from '../../lib/projects';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import Gallery from '../../components/Gallery.astro';
+import { getPackages } from '../../lib/packages';
+import { whatsappHref } from '../../scripts/contact';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const pkg = d.package ? (await getPackages()).find((p) => p.id === d.package) : undefined;
+const galleryItems = d.gallery.map((image, i) => ({ image, alt: `${d.title}, photo ${i + 1}` }));
+const more = (await getGallery()).slice(0, 12);
+const facts = [
+  ['Status', d.status === 'completed' ? 'Completed' : 'Ongoing'],
+  ['Location', d.location],
+  ['Built-up area', d.sqft ? `${d.sqft.toLocaleString('en-IN')} sq ft` : ''],
+  ['Package', pkg?.data.name ?? ''],
+].filter(([, v]) => v);
+---
+<Base title={`${d.title} | Aarav Construction Company`} description={`${d.title}${d.location ? ` in ${d.location}` : ''}: a ${d.status} home by Aarav Construction. Photos from build to handover.`}>
+  <section class="relative grid min-h-[80svh] items-end overflow-hidden bg-charcoal text-white">
+    <Image src={d.cover} alt="" widths={[640, 1080, 1600]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover opacity-70" loading="eager" fetchpriority="high" />
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-7xl px-4 pb-14 pt-32 sm:px-6">
+      <a href="/#projects" class="text-sm text-white/70 hover:text-orange">← All projects</a>
+      <h1 class="mt-4 max-w-3xl text-5xl leading-[1.05] sm:text-7xl">{d.title}</h1>
+      <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+        {facts.map(([k, v]) => <div><dt class="text-xs uppercase tracking-[0.2em] text-white/60">{k}</dt><dd class="mt-1 font-display text-xl">{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.1fr]">
+      <div class="prose-like max-w-xl text-lg leading-relaxed text-ink/85"><Content /></div>
+      {d.beforeImage && d.afterImage && (
+        <BeforeAfter before={d.beforeImage} after={d.afterImage} beforeLabel={d.beforeLabel} afterLabel={d.afterLabel} alt={d.title} start={50} class="aspect-[4/5]" />
+      )}
+    </div>
+  </section>
+
+  {d.videoUrl && (
+    <section class="px-4 pb-16 sm:px-6">
+      <div class="mx-auto max-w-5xl overflow-hidden rounded-3xl bg-charcoal">
+        <video src={d.videoUrl} poster={d.cover.src} controls muted playsinline preload="none" class="aspect-video w-full"></video>
+      </div>
+    </section>
+  )}
+
+  {galleryItems.length > 0 && (
+    <section class="px-4 pb-16 sm:px-6">
+      <div class="mx-auto max-w-7xl">
+        <h2 class="text-3xl text-charcoal">Build photos</h2>
+        <Gallery items={galleryItems} class="mt-6" />
+      </div>
+    </section>
+  )}
+
+  <section class="bg-white px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="text-3xl text-charcoal">More from our homes</h2>
+      <Gallery items={more} class="mt-6" />
+    </div>
+  </section>
+
+  <section class="bg-charcoal px-4 py-20 text-center text-white sm:px-6">
+    <h2 class="text-4xl sm:text-5xl">Want a home <em class="italic text-orange">like this?</em></h2>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/contact" data-magnetic class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:bg-white">Book a free site visit</a>
+      <a href={whatsappHref(`Hi Aarav Construction, I saw "${d.title}" on your website and would like something similar.`)} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10">Ask on WhatsApp</a>
+    </div>
+  </section>
+</Base>

@@ -32,12 +32,15 @@ const projects = defineCollection({
   loader: glob({ pattern: ['*.md', '!_*.md'], base: './src/content/projects' }),
   schema: ({ image }) => z.object({
     title: z.string(),
-    location: z.string(),
+    location: z.string().optional(),
     status: z.enum(['completed', 'ongoing']),
+    order: z.number().default(99),
     cover: image(),
     gallery: z.array(image()).default([]),
     beforeImage: image().optional(),
     afterImage: image().optional(),
+    beforeLabel: z.string().default('Before'),
+    afterLabel: z.string().default('After'),
     videoUrl: z.string().optional(),
     sqft: z.number().optional(),
     package: z.string().optional(),
@@ -66,7 +69,7 @@ const partners = defineCollection({
 
 const gallery = defineCollection({
   loader: file('src/content/gallery.json'),
-  schema: ({ image }) => z.object({ image: image(), alt: z.string() }),
+  schema: ({ image }) => z.object({ image: image(), alt: z.string(), order: z.number().default(999) }),
 });
 
 export const collections = { packages, services, projects, testimonials, steps, partners, gallery };

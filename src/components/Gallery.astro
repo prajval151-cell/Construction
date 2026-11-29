@@ -1,0 +1,72 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { items: { image: ImageMetadata; alt: string }[]; limit?: number; class?: string }
+const { items, limit, class: cls } = Astro.props;
+const full = await Promise.all(items.map(async (it) => (await getImage({ src: it.image, width: 1600, format: 'webp' })).src));
+const shown = limit ? items.slice(0, limit) : items;
+---
+<div class:list={['gallery', cls]} data-gallery>
+  <ul class="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>li]:mb-3" role="list">
+    {shown.map((it, i) => (
+      <li class="break-inside-avoid">
+        <button type="button" class="group block w-full overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange" data-open={i} aria-label={`View photo ${i + 1} of ${items.length}: ${it.alt}`}>
+          <Image src={it.image} alt={it.alt} widths={[320, 480, 720]} sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 46vw" class="w-full transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+        </button>
+      </li>
+    ))}
+  </ul>
+  {limit && items.length > limit && (
+    <p class="mt-6 text-center"><button type="button" class="rounded-full border border-charcoal px-6 py-3 font-semibold text-charcoal hover:bg-charcoal hover:text-white" data-open="0">See all {items.length} photos</button></p>
+  )}
+
+  <dialog class="lightbox m-0 h-svh max-h-none w-screen max-w-none bg-charcoal/95 p-0 text-white backdrop:bg-black/80" aria-label="Photo viewer" data-lightbox>
+    <script type="application/json" data-items set:html={JSON.stringify(items.map((it, i) => ({ src: full[i], alt: it.alt })))} />
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between px-4 py-3">
+        <p class="text-sm tabular-nums text-white/70" aria-live="polite" data-count></p>
+        <button type="button" class="grid size-11 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="relative flex-1 touch-pan-y" data-stage>
+        <img class="absolute inset-0 m-auto max-h-full max-w-full object-contain transition-opacity duration-200" alt="" data-img />
+        <button type="button" class="absolute left-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-prev aria-label="Previous photo">‹</button>
+        <button type="button" class="absolute right-3 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-next aria-label="Next photo">›</button>
+      </div>
+      <p class="px-4 py-4 text-center text-sm text-white/80" data-caption></p>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const dlg = root.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+    const items: { src: string; alt: string }[] = JSON.parse(dlg.querySelector('[data-items]')!.textContent!);
+    const img = dlg.querySelector<HTMLImageElement>('[data-img]')!;
+    const count = dlg.querySelector('[data-count]')!, caption = dlg.querySelector('[data-caption]')!;
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + items.length) % items.length;
+      img.style.opacity = '0';
+      const next = new Image();
+      next.onload = () => { img.src = next.src; img.alt = items[i].alt; img.style.opacity = '1'; };
+      next.src = items[i].src;
+      count.textContent = `${i + 1} / ${items.length}`;
+      caption.textContent = items[i].alt;
+      new Image().src = items[(i + 1) % items.length].src; // preload next
+    };
+    root.querySelectorAll<HTMLElement>('[data-open]').forEach((b) => b.addEventListener('click', () => { show(Number(b.dataset.open)); dlg.showModal(); document.documentElement.classList.add('lenis-stopped'); }));
+    dlg.addEventListener('close', () => document.documentElement.classList.remove('lenis-stopped'));
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-prev]')!.addEventListener('click', () => show(i - 1));
+    dlg.querySelector('[data-next]')!.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    const stage = dlg.querySelector<HTMLElement>('[data-stage]')!;
+    let x0: number | null = null;
+    stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    stage.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    });
+  });
+</script>

@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import { getProjects, getGallery } from '../../lib/projects';
+import BeforeAfter from '../BeforeAfter.astro';
+import Gallery from '../Gallery.astro';
+
+const projects = await getProjects();
+const gallery = await getGallery();
+const statuses = [...new Set(projects.map((p) => p.data.status))];
+const [buildStory, dayNight] = projects.filter((p) => p.data.beforeImage && p.data.afterImage);
+---
+<section id="projects" class="scroll-mt-20 bg-bone px-4 py-24 sm:px-6" aria-labelledby="projects-title">
+  <div class="mx-auto max-w-7xl">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange-dark">Our work</p>
+        <h2 id="projects-title" class="mt-3 text-4xl leading-tight text-charcoal sm:text-6xl">Homes we've <em class="italic">handed over.</em></h2>
+      </div>
+      {statuses.length > 1 && (
+        <div class="flex gap-2" role="group" aria-label="Filter projects">
+          {['all', ...statuses].map((s, i) => (
+            <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={s} class="rounded-full border border-charcoal/20 px-4 py-2 text-sm font-semibold capitalize text-charcoal aria-pressed:bg-charcoal aria-pressed:text-white">{s}</button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <!-- Featured: watch it rise (before/after of the same house) -->
+    {buildStory && (
+      <div class="mt-12 grid items-center gap-8 lg:grid-cols-2" data-reveal>
+        <BeforeAfter before={buildStory.data.beforeImage!} after={buildStory.data.afterImage!} beforeLabel={buildStory.data.beforeLabel} afterLabel={buildStory.data.afterLabel} alt={buildStory.data.title} start={50} class="aspect-[4/5]" />
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange-dark">Same house, months apart</p>
+          <h3 class="mt-3 text-3xl leading-tight text-charcoal sm:text-5xl">From scaffolding <em class="italic">to handover.</em></h3>
+          <p class="mt-4 max-w-md text-muted">Drag the slider. On the left, brick walls and bamboo scaffolding; on the right, the finished home with its gate and parking.</p>
+          <a href={`/projects/${buildStory.id}`} class="mt-6 inline-block font-semibold text-charcoal underline decoration-orange decoration-2 underline-offset-8 hover:text-orange-dark">See this project →</a>
+        </div>
+      </div>
+    )}
+
+    <!-- Project cards -->
+    <ul class="mt-16 grid gap-6 sm:grid-cols-2" role="list" data-project-grid>
+      {projects.map((p) => (
+        <li data-status={p.data.status} data-reveal>
+          <a href={`/projects/${p.id}`} class="group block overflow-hidden rounded-3xl bg-charcoal text-white">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <Image src={p.data.cover} alt="" widths={[480, 800, 1200]} sizes="(min-width: 640px) 46vw, 92vw" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-semibold capitalize text-charcoal backdrop-blur">{p.data.status}</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 p-6">
+              <div>
+                <h3 class="text-2xl">{p.data.title}</h3>
+                {p.data.location && <p class="mt-1 text-sm text-white/70">{p.data.location}</p>}
+              </div>
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-orange group-hover:text-ink" aria-hidden="true">→</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Day to night -->
+    {dayNight && (
+      <div class="mt-20 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]" data-reveal>
+        <div class="lg:order-2">
+          <BeforeAfter before={dayNight.data.beforeImage!} after={dayNight.data.afterImage!} beforeLabel={dayNight.data.beforeLabel} afterLabel={dayNight.data.afterLabel} alt={dayNight.data.title} start={50} class="aspect-[4/5]" />
+        </div>
+        <div class="lg:order-1">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange-dark">Day to night</p>
+          <h3 class="mt-3 text-3xl leading-tight text-charcoal sm:text-5xl">The first evening <em class="italic">in a new home.</em></h3>
+          <p class="mt-4 max-w-md text-muted">Drag the line to switch on the lights. The housewarming morning, and the same home that night.</p>
+        </div>
+      </div>
+    )}
+
+    <!-- Highlights gallery -->
+    <div class="mt-20" data-reveal>
+      <h3 class="text-3xl text-charcoal sm:text-4xl">Inside the homes</h3>
+      <p class="mt-2 text-muted">Kitchens, bathrooms, wardrobes and stairs from recent Aarav projects. Tap any photo to enlarge.</p>
+      <Gallery items={gallery} limit={8} class="mt-8" />
+    </div>
+  </div>
+</section>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-project-grid] > li').forEach((li) => {
+      li.hidden = b.dataset.filter !== 'all' && li.dataset.status !== b.dataset.filter;
+    });
+  }));
+</script>

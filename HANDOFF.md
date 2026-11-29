@@ -16,8 +16,11 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 - All 37 live-site gallery photos are in `src/assets/seed/projects/`. Photos 21 (day, housewarming) and 31 (night) are the same house: use them for the day-to-night slider. 19 (under construction) → 4 (finished) is a real before/after.
 - Tailwind v4 note: `scale-x-*` classes use the CSS `scale` property, so JS that sets `style.transform` must not also have a `scale-*` class.
 
+- **Milestone 5**: `Projects.astro` (status filter appears once there are ongoing projects; featured before/after 19 → 4; project cards; day-to-night 21 → 31; "Inside the homes" masonry gallery of 32 interior photos), `BeforeAfter.astro` (wipe by default, `fade` available), `Gallery.astro` (native `<dialog>` lightbox: arrows, swipe, Esc), `/projects/[slug]`. Two projects in `src/content/projects/`; titles are descriptive because names, locations and sizes are still unknown.
+
 ## Next
-- **Milestone 5**: projects listing + project pages + lightbox + before/after. Needs project details from the owner (see `docs/CONTENT_NOTES.md` #7); until then build with the 8 gallery photos.
+- **Milestone 6 (part 2)**: How It Works as a pinned horizontal scroll on desktop, stacked cards on mobile.
+- **Milestone 7**: floor-plan draw + cutaway explorer + finish picker (needs the AI cutaway/finish renders from VIDEO_PROMPTS.md Scenes 2 and 4).
 
 ## Not yet done / blocked
 - Not deployed to Netlify yet.
