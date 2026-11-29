@@ -1,0 +1,10 @@
+[
+  { "id": "photo-15", "image": "../assets/seed/projects/photo-15.jpg", "alt": "Kitchen with marble-look floor tiles and full-height wall cabinets" },
+  { "id": "photo-2",  "image": "../assets/seed/projects/photo-2.jpg",  "alt": "Bedroom wardrobe with sliding glass-and-laminate shutters" },
+  { "id": "photo-24", "image": "../assets/seed/projects/photo-24.jpg", "alt": "Stairwell with skylight and steel railing" },
+  { "id": "photo-25", "image": "../assets/seed/projects/photo-25.jpg", "alt": "White terrace with pergola and coconut trees beyond" },
+  { "id": "photo-30", "image": "../assets/seed/projects/photo-30.jpg", "alt": "Built-in shelving with warm LED strip lights" },
+  { "id": "photo-31", "image": "../assets/seed/projects/photo-31.jpg", "alt": "Finished two-storey home lit up at night" },
+  { "id": "photo-34", "image": "../assets/seed/projects/photo-34.jpg", "alt": "Bathroom with blue marble-look wall tiles and wall-mounted toilet" },
+  { "id": "photo-35", "image": "../assets/seed/projects/photo-35.jpg", "alt": "Sliding wardrobe with glossy cream and bronze panels" }
+]

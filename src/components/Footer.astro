@@ -12,9 +12,11 @@ const year = new Date().getFullYear();
     <div class="text-sm">
       <h2 class="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-white">Reach us</h2>
       <ul class="space-y-2">
-        {isSet(settings.phone) && <li><a class="hover:text-amber" href={`tel:${settings.phone}`}>{settings.phone}</a></li>}
+        {isSet(settings.phone) && <li><a class="hover:text-amber" href={`tel:${settings.phone.replace(/\s/g, '')}`}>{settings.phone}</a></li>}
         {isSet(settings.email) && <li><a class="hover:text-amber" href={`mailto:${settings.email}`}>{settings.email}</a></li>}
-        {isSet(settings.address) && <li>{settings.address}</li>}
+        {settings.phoneAlt && <li><a class="hover:text-amber" href={`tel:${settings.phoneAlt.replace(/\s/g, '')}`}>{settings.phoneAlt}</a></li>}
+        {settings.addresses.map((a) => <li><span class="text-white">{a.label}:</span> {a.lines.join(', ')}</li>)}
+        {settings.social.instagram && <li><a class="hover:text-amber" href={settings.social.instagram} rel="noopener" target="_blank">Instagram</a></li>}
         <li><a class="hover:text-amber" href="/contact">Book a site visit</a></li>
       </ul>
     </div>

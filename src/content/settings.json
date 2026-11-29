@@ -1,16 +1,49 @@
 {
-  "_note": "PLACEHOLDER values marked TODO must be replaced with the owner's real details (CLAUDE.md §10). Will be editable in /admin from milestone 8.",
   "companyName": "Aarav Construction Company",
   "tagline": "Built from open ground.",
-  "phone": "TODO",
+  "phone": "+91 95143 26282",
   "whatsapp": "TODO",
   "email": "TODO",
-  "address": "TODO",
-  "social": { "instagram": "", "facebook": "", "youtube": "" },
+  "social": {
+    "instagram": "https://www.instagram.com/aaravconstructioncompany/",
+    "facebook": "",
+    "youtube": ""
+  },
   "whatsappMessage": "Hi Aarav Construction, I'd like a free estimate for building my home.",
   "stats": [
-    { "value": 25, "suffix": "+", "label": "Homes delivered" },
-    { "value": 400, "suffix": "+", "label": "Quality checks" },
-    { "value": 100, "suffix": "%", "label": "Safe money transaction" }
-  ]
+    {
+      "value": 25,
+      "suffix": "+",
+      "label": "Homes Constructed"
+    },
+    {
+      "value": 400,
+      "suffix": "+",
+      "label": "Quality Checks"
+    },
+    {
+      "value": 100,
+      "suffix": "%",
+      "label": "Safe Money Transaction"
+    }
+  ],
+  "_note": "WhatsApp number and email are still TODO: the live site shows neither. Confirm which phone number takes WhatsApp.",
+  "phoneAlt": "+91 89393 43994",
+  "addresses": [
+    {
+      "label": "Sirkazhi",
+      "lines": [
+        "No. 6, RKT Nagar, Thenpathy",
+        "Sirkazhi - 609111"
+      ]
+    },
+    {
+      "label": "Chennai (Porur)",
+      "lines": [
+        "No. 2, Tamilselvam Apartments, Udhayanagar 2nd Street",
+        "Madanathapuram, Porur - 600125"
+      ]
+    }
+  ],
+  "rentalResaleBanner": "We do “Property Rental” and “Property Resale” too"
 }

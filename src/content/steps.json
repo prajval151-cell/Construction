@@ -1,0 +1,8 @@
+[
+  { "id": "raise-a-request", "order": 1, "title": "Raise a Request", "image": "../assets/seed/steps/step-1.png", "text": "Submit your requirements through our platform, letting us know your preferences and goals for your project." },
+  { "id": "meet-our-expert", "order": 2, "title": "Meet our Expert", "image": "../assets/seed/steps/step-2.png", "text": "Schedule a consultation with our experienced professionals who will guide you with tailored advice and solutions." },
+  { "id": "book-with-us", "order": 3, "title": "Book with Us", "image": "../assets/seed/steps/step-3.png", "text": "Finalize your booking and secure your spot to begin the journey toward building your dream home or space." },
+  { "id": "receive-designs", "order": 4, "title": "Receive Designs", "image": "../assets/seed/steps/step-4.png", "text": "Our experts will provide you with custom designs that reflect your style and needs, ensuring every detail is perfect." },
+  { "id": "track-and-transact", "order": 5, "title": "Track & Transact", "image": "../assets/seed/steps/step-5.png", "text": "Monitor the progress of your project in real time and manage payments effortlessly with our transparent system." },
+  { "id": "settle-in", "order": 6, "title": "Settle In", "image": "../assets/seed/steps/step-6.png", "text": "Once the project is complete, step into your beautifully crafted space and enjoy the comfort and quality you deserve!" }
+]
