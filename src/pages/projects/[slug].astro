@@ -31,7 +31,7 @@ const facts = [
     <Image src={d.cover} alt="" widths={[640, 1080, 1600]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover opacity-70" loading="eager" fetchpriority="high" />
     <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" aria-hidden="true"></div>
     <div class="relative mx-auto w-full max-w-7xl px-4 pb-14 pt-32 sm:px-6">
-      <a href="/#projects" class="text-sm text-white/70 hover:text-orange">← All projects</a>
+      <a href="/projects" class="text-sm text-white/70 hover:text-orange">← All projects</a>
       <h1 class="mt-4 max-w-3xl text-5xl leading-[1.05] sm:text-7xl">{d.title}</h1>
       <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
         {facts.map(([k, v]) => <div><dt class="text-xs uppercase tracking-[0.2em] text-white/60">{k}</dt><dd class="mt-1 font-display text-xl">{v}</dd></div>)}

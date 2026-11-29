@@ -24,6 +24,8 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 - **Milestone 8 (built, login untested)**: Decap CMS at `/admin` (`public/admin/config.yml`, pinned decap-cms@3.17.3), GitHub backend via Netlify OAuth. `steps`/`partners`/`gallery` JSON are now `{ "items": [...] }` (the loader unwraps them). Developer notes moved to `docs/DATA_NOTES.md`. `ADMIN_GUIDE.md` (owner) + `docs/LAUNCH.md` (Netlify, OAuth, forms, domain).
 - `/about` page built from `src/content/about.md`.
 
+- **Home page redone to match the reference reels (owner decision, see CLAUDE.md)**: `Hero3D.astro` + `src/scripts/build-scene.ts`, a Three.js house (G+1, red-brick feature wall, balcony, pergola, compound wall, palms) that builds over 640svh of scroll: plot strings → footings → frame → walls + bamboo scaffolding → roof → plaster → dusk with lit windows. The camera orbits from aerial to eye level, and `setViewOffset` keeps the house clear of the copy (right on desktop, top on phones). Renders only when progress changes. About 131 KB gz, loaded with a dynamic import. Stage text and details are in `scenes/build3d.json`. The Projects section moved to `/projects`.
+
 ## Next
 - Owner/dev: follow `docs/LAUNCH.md` (deploy, OAuth, collaborators, form email). Then test one save in /admin end to end.
 - When AI assets exist: `scripts/update-hero.sh`; explorer renders into `src/assets/explorer/` + `explorer.json`.

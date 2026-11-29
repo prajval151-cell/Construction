@@ -1,0 +1,154 @@
+---
+import scene from '../../content/scenes/build3d.json';
+import settings from '../../content/settings.json';
+import { whatsappHref } from '../../scripts/contact';
+const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays ?? null;
+---
+<section id="hero" class="relative h-[640svh] bg-bone text-charcoal motion-reduce:h-auto" aria-labelledby="hero-title" data-hero3d>
+  <script type="application/json" data-hero-config set:html={JSON.stringify({ stages: scene.stages, totalDays })} />
+
+  <div class="sticky top-0 h-svh overflow-hidden motion-reduce:static motion-reduce:h-[75svh]">
+    <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={scene.alt} data-hero-canvas></canvas>
+    <!-- Soft wash so text stays readable (light by day, dark at dusk) -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bone from-25% via-bone/60 via-40% to-transparent to-55% transition-opacity duration-700 lg:bg-gradient-to-r lg:from-bone/90 lg:via-bone/20" data-wash-day aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal from-25% via-charcoal/60 via-40% to-transparent to-55% opacity-0 transition-opacity duration-700 lg:bg-gradient-to-r lg:from-charcoal/80 lg:via-charcoal/10" data-wash-dusk aria-hidden="true"></div>
+
+    <div class="relative mx-auto flex h-full max-w-7xl flex-col px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-20 sm:px-6 lg:justify-center lg:pb-0 lg:pt-0 motion-reduce:hidden" data-hero-copy>
+      <!-- Stage rail -->
+      <ol class="flex gap-1.5 lg:max-w-md" aria-label="Build stages">
+        {scene.stages.map((s, i) => (
+          <li class="flex-1">
+            <span class="block h-1 overflow-hidden rounded-full bg-current/15"><span class="block h-full w-full origin-left bg-orange" style="transform:scaleX(0)" data-rail-fill={i}></span></span>
+            <span class="mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.16em] opacity-45 transition-opacity sm:text-[11px]" data-rail-label={i}>{s.label}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-auto lg:mt-10 lg:max-w-md">
+        <div class="hidden items-center gap-3 sm:flex">
+          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-orange-dark transition-colors" data-eyebrow>House construction · Chennai &amp; Tamil Nadu</p>
+          {totalDays && <p class="ml-auto font-display text-xl text-orange" aria-hidden="true" data-day>Day 1</p>}
+        </div>
+        <div class="relative min-h-[5.5rem] sm:mt-3 sm:min-h-[8rem] lg:min-h-[9.5rem]">
+          <h1 id="hero-title" class="absolute inset-x-0 top-0 text-[2.55rem] leading-[1.02] transition-[opacity,transform] duration-500 sm:text-6xl lg:text-7xl" data-intro>
+            Built from <em class="italic text-orange">open ground.</em>
+          </h1>
+          {scene.stages.slice(1).map((s, i) => (
+            <p class="absolute inset-x-0 top-0 translate-y-5 font-display text-[2.55rem] leading-[1.02] opacity-0 transition-[opacity,transform] duration-500 sm:text-6xl lg:text-7xl" aria-hidden="true" data-stage-title={i + 1}>{s.title}</p>
+          ))}
+        </div>
+
+        <!-- Glass detail card -->
+        <div class="mr-14 mt-3 rounded-2xl border border-white/40 bg-white/45 p-3 sm:mr-0 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors sm:p-5" data-card>
+          <p class="hidden text-sm leading-relaxed opacity-85 sm:block" data-stage-text>{scene.stages[0].text}</p>
+          <ul class="flex flex-wrap gap-1.5 sm:mt-3" data-stage-details>
+            {scene.stages[0].details.map((d) => <li class="rounded-full bg-charcoal/5 px-2.5 py-1 text-[11px] font-medium">{d}</li>)}
+          </ul>
+        </div>
+
+        <div class="mt-4 hidden items-center gap-3 sm:flex lg:mt-6">
+          <a href="/contact" data-magnetic class="whitespace-nowrap rounded-full bg-orange px-6 py-3 font-semibold text-ink transition-colors hover:bg-charcoal hover:text-white">Get Free Estimate</a>
+          <a href={whatsappHref()} target="_blank" rel="noopener" class="hidden whitespace-nowrap rounded-full border border-current/30 px-6 py-3 font-semibold sm:inline-block">Chat on WhatsApp</a>
+          <span class="ml-auto whitespace-nowrap text-[11px] uppercase tracking-[0.25em] opacity-50 lg:ml-4" data-scroll-hint>Scroll to build ↓</span>
+        </div>
+
+        <dl class="mt-5 hidden grid-cols-3 sm:grid gap-3 border-t border-current/15 pt-4 opacity-0 transition-opacity duration-700" data-hero-stats>
+          {settings.stats.map((s) => (
+            <div class="flex flex-col">
+              <dt class="order-2 text-[11px] opacity-70 sm:text-xs">{s.label}</dt>
+              <dd class="font-display text-2xl sm:text-3xl">{s.value}{s.suffix}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reduced motion: the finished home as a still, plus the stages as text -->
+  <div class="hidden px-4 pb-16 pt-10 sm:px-6 motion-reduce:block">
+    <div class="mx-auto max-w-5xl">
+      <p class="font-display text-5xl" aria-hidden="true">Built from <em class="italic text-orange">open ground.</em></p>
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {scene.stages.map((s) => (
+          <li class="rounded-2xl bg-white p-5">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-dark">{s.label}</p>
+            <p class="mt-1 font-display text-2xl">{s.title}</p>
+            <ul class="mt-2 list-disc pl-5 text-sm text-muted">{s.details.map((d) => <li>{d}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <a href="/contact" class="mt-8 inline-block rounded-full bg-orange px-7 py-3.5 font-semibold text-ink">Get Free Estimate</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const hero = document.querySelector<HTMLElement>('[data-hero3d]');
+  const canvas = hero?.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+  const ready = () => window.dispatchEvent(new CustomEvent('hero:ready'));
+
+  if (hero && canvas) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cfg = JSON.parse(hero.querySelector('[data-hero-config]')!.textContent!) as {
+      stages: { at: number; label: string; title: string; text: string; details: string[] }[]; totalDays: number | null;
+    };
+    import('../../scripts/build-scene').then(({ BuildScene }) => {
+      let scene: InstanceType<typeof BuildScene>;
+      try { scene = new BuildScene(canvas); } catch { canvas.remove(); ready(); return; } // no WebGL: text-only hero
+      if (reduced) { scene.renderAt(1); ready(); return; }
+      scene.renderAt(0);
+      ready();
+
+      const q = <T extends Element = HTMLElement>(s: string) => hero.querySelector<T>(s);
+      const qa = <T extends Element = HTMLElement>(s: string) => [...hero.querySelectorAll<T>(s)];
+      const intro = q('[data-intro]')!, titles = qa('[data-stage-title]'), fills = qa('[data-rail-fill]'), labels = qa('[data-rail-label]');
+      const text = q('[data-stage-text]')!, details = q('[data-stage-details]')!, stats = q('[data-hero-stats]')!, hint = q('[data-scroll-hint]');
+      const copy = q('[data-hero-copy]')!, card = q('[data-card]')!, washDay = q('[data-wash-day]')!, washDusk = q('[data-wash-dusk]')!, eyebrow = q('[data-eyebrow]')!, day = q('[data-day]');
+      const show = (el: HTMLElement, on: boolean) => { el.style.opacity = on ? '1' : '0'; el.style.transform = on ? 'none' : 'translateY(1.25rem)'; };
+      let active = -1, night = false;
+
+      const render = (p: number) => {
+        scene.setProgress(p);
+        const stage = cfg.stages.reduce((acc, s, i) => (p >= s.at ? i : acc), 0);
+        if (stage !== active) {
+          active = stage;
+          show(intro, stage === 0);
+          titles.forEach((t) => show(t, Number(t.dataset.stageTitle) === stage));
+          const s = cfg.stages[stage];
+          text.textContent = s.text;
+          details.replaceChildren(...s.details.map((d) => {
+            const li = document.createElement('li');
+            li.className = `rounded-full px-2.5 py-1 text-[11px] font-medium ${night ? 'bg-white/10' : 'bg-charcoal/5'}`;
+            li.textContent = d; return li;
+          }));
+          labels.forEach((l, i) => (l.style.opacity = i <= stage ? '1' : '0.45'));
+        }
+        cfg.stages.forEach((s, i) => {
+          const end = cfg.stages[i + 1]?.at ?? 1;
+          fills[i].style.transform = `scaleX(${Math.min(1, Math.max(0, (p - s.at) / (end - s.at)))})`;
+        });
+        // switch the copy to light-on-dark as dusk falls in the scene
+        const isNight = p > 0.9;
+        if (isNight !== night) {
+          night = isNight;
+          copy.classList.toggle('text-white', night);
+          washDay.style.opacity = night ? '0' : '1';
+          washDusk.style.opacity = night ? '1' : '0';
+          card.classList.toggle('!bg-white/10', night);
+          card.classList.toggle('!border-white/15', night);
+          eyebrow.classList.toggle('!text-orange', night);
+          details.querySelectorAll('li').forEach((li) => { li.classList.toggle('bg-white/10', night); li.classList.toggle('bg-charcoal/5', !night); });
+        }
+        stats.style.opacity = p > 0.93 ? '1' : '0';
+        if (hint) hint.style.opacity = p > 0.02 ? '0' : '0.5';
+        if (day && cfg.totalDays) { const d = Math.round(1 + p * (cfg.totalDays - 1)); day.textContent = p > 0.99 ? `Day ${cfg.totalDays} · Handover` : `Day ${d}`; }
+      };
+      ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (st) => render(st.progress) });
+      render(0);
+    });
+  } else ready();
+</script>

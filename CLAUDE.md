@@ -66,6 +66,12 @@ The owner chose to **keep this spec's stack and content** and add the phone-frie
 - **Phase 2, desktop only, optional**: real-time 3D in React Three Fiber (crane lowering a letter of the logo, a building assembling floor by floor, a truck/container fly-through transition, tower floor picker). Never loaded on phones or with reduced motion.
 - Not adopted: Next.js/Vercel, hand-edited JSON instead of the CMS, generic services list, ambient sound.
 
+### Owner decision 2026-11-29 (overrides §4.1 and §5 for the hero)
+The owner wants the home page to feel like the reference reels (cinematic, everything builds as you scroll), **not real site photos**. So:
+- The hero is a **procedural real-time 3D build in Three.js** (`src/scripts/build-scene.ts`, `Hero3D.astro`, text in `src/content/scenes/build3d.json`) on **all devices**, with a reduced-motion still. No video or AI assets needed. Every detail chip must come from the package specs.
+- Real project photos are **off the home page**; they live on `/projects` and `/projects/[slug]`.
+- The image-sequence hero (`Hero.astro`, `scripts/update-hero.sh`) is kept, unused, in case a real build video is wanted later.
+
 ### Other pages
 - `/projects/[slug]` — gallery (lightbox, swipe), video, before/after, details, CTA
 - `/packages/[slug]` — full spec page per package (good for SEO + sharing on WhatsApp)
