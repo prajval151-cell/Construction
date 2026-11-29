@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatsappHref, hasWhatsApp, telHref } from '../scripts/contact';
+---
+<Base title="Thank you | Aarav Construction Company" description="We have your request and will call you within one working day.">
+  <section class="grid min-h-[80svh] place-items-center bg-charcoal px-4 pt-20 text-center text-white">
+    <div class="max-w-xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange">Request received</p>
+      <h1 class="mt-4 text-5xl sm:text-6xl">Thank you. <em class="italic">We'll call you soon.</em></h1>
+      <p class="mt-5 text-white/75">An Aarav engineer will call within one working day to fix a time for your free site visit.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        {hasWhatsApp ? <a href={whatsappHref()} target="_blank" rel="noopener" class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:bg-white">Message us on WhatsApp</a>
+                     : <a href={telHref} class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:bg-white">Call us now</a>}
+        <a href="/" class="rounded-full border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10">Back to home</a>
+      </div>
+    </div>
+  </section>
+</Base>

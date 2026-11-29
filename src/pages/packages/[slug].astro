@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPackages, splitItem, type Pkg } from '../../lib/packages';
+import { rupees } from '../../lib/format';
+import settings from '../../content/settings.json';
+import { whatsappHref } from '../../scripts/contact';
+
+export async function getStaticPaths() {
+  const pkgs = await getPackages();
+  return pkgs.map((p, i) => ({ params: { slug: p.id }, props: { pkg: p, prev: pkgs[i - 1], next: pkgs[i + 1] } }));
+}
+interface Props { pkg: Pkg; prev?: Pkg; next?: Pkg }
+const { pkg, prev, next } = Astro.props;
+const d = pkg.data;
+const title = `${d.name} Package, ${rupees(d.pricePerSqft)}/sq ft | ${settings.companyName}`;
+const description = `${d.name} house construction package at ${rupees(d.pricePerSqft)} per sq ft: ${d.keyHighlights.join(', ')}. Full specifications for design, structure, flooring, fittings, doors, painting and electrical.`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${d.name} house construction package`,
+  description,
+  brand: { '@type': 'Organization', name: settings.companyName },
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'INR',
+    price: d.pricePerSqft,
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: d.pricePerSqft, priceCurrency: 'INR', unitText: 'square foot' },
+    availability: 'https://schema.org/InStock',
+  },
+};
+---
+<Base title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="bg-charcoal px-4 pb-16 pt-32 text-white sm:px-6">
+    <div class="mx-auto max-w-5xl">
+      <a href="/#packages" class="text-sm text-white/70 hover:text-orange">← All packages</a>
+      <h1 class="mt-6 text-5xl sm:text-7xl">{d.name}</h1>
+      <p class="mt-4"><span class="font-display text-5xl text-orange">{rupees(d.pricePerSqft)}</span> <span class="text-white/70">per sq ft</span></p>
+      <ul class="mt-8 flex flex-wrap gap-2" role="list">
+        {d.keyHighlights.map((h) => <li class="rounded-full border border-white/20 px-4 py-2 text-sm">{h}</li>)}
+      </ul>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={`/contact?package=${pkg.id}`} data-magnetic class="rounded-full bg-orange px-7 py-3.5 font-semibold text-ink hover:bg-white">Get a quote for {d.name}</a>
+        <a href={whatsappHref(`Hi Aarav Construction, I'm interested in the ${d.name} package (${rupees(d.pricePerSqft)}/sq ft).`)} target="_blank" rel="noopener" class="rounded-full border border-white/40 px-7 py-3.5 font-semibold hover:bg-white/10">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6">
+    <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+      {d.specs.map((g) => (
+        <article class="rounded-3xl bg-white p-6 ring-1 ring-black/5 sm:p-8">
+          <h2 class="text-2xl text-charcoal">{g.group}</h2>
+          <dl class="mt-5 divide-y divide-black/5 text-sm">
+            {g.items.map((item) => {
+              const { key, value } = splitItem(item);
+              return (
+                <div class="grid gap-1 py-3 sm:grid-cols-[40%_1fr] sm:gap-4">
+                  <dt class="font-semibold text-charcoal">{key}</dt>
+                  <dd class="text-ink/80">{value}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </article>
+      ))}
+    </div>
+    <nav class="mx-auto mt-12 flex max-w-5xl justify-between gap-4 text-sm font-semibold" aria-label="Other packages">
+      {prev ? <a class="hover:text-orange-dark" href={`/packages/${prev.id}`}>← {prev.data.name}</a> : <span />}
+      {next ? <a class="hover:text-orange-dark" href={`/packages/${next.id}`}>{next.data.name} →</a> : <span />}
+    </nav>
+  </section>
+</Base>

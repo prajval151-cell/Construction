@@ -9,6 +9,7 @@
   --color-concrete: #8a8d91;
   --color-muted: #5e6166; /* concrete darkened to pass AA on bone for body text */
   --color-orange: #e8833a;
+  --color-orange-dark: #a3501a; /* orange text on light backgrounds (AA) */
   --color-ink: #111111;
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;

@@ -7,9 +7,12 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 - **Milestone 2**: content collections (`src/content.config.ts`) seeded from the live site: 4 packages with full specs, steps, services, partners/clients, gallery (8 photos), calculator rates, settings, about. Images in `src/assets/seed/`. Open questions for the owner are in `docs/CONTENT_NOTES.md`.
 - Design inspiration from the owner's Instagram reels: `docs/DESIGN_REFERENCES.md` (patterns only, never copy their sites or media).
 
+- **Milestone 3**: `src/components/sections/` Packages (4 cards + "Compare all": sticky-header table on desktop, accordion on phones; rows aligned by `buildComparison` in `src/lib/packages.ts`), Services (snap-scroll cards), Trust (banks, clients, rental/resale banner; testimonials render once files exist), Contact (Netlify Forms `site-visit`, prefilled from `?package=`; hidden `estimate` field ready for the calculator). Pages: `/packages/[slug]` with Product schema, `/contact`, `/thanks`.
+- Palette switched to charcoal / off-white / orange (`src/styles/global.css`). `text-orange-dark` is the orange for text on light backgrounds (AA).
+
 ## Next
-- **Milestone 3**: Packages cards + "Compare all" table (accordion on mobile), Services horizontal cards, Trust strip (banks, clients, rental/resale banner), Contact form via Netlify Forms.
-- Then milestone 4 (calculator) per CLAUDE.md §9.
+- **Milestone 4**: cost calculator (`src/content/calculator.json`). On "Get exact quote", save the estimate text in `sessionStorage['aarav-estimate']` and go to `/contact`: the form already picks it up.
+- Then milestone 5 (projects) per CLAUDE.md §9.
 
 ## Not yet done / blocked
 - Not deployed to Netlify yet.

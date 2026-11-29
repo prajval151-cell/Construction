@@ -1,0 +1,149 @@
+---
+import { getPackages, buildComparison } from '../../lib/packages';
+import { rupees } from '../../lib/format';
+
+const pkgs = await getPackages();
+const groups = buildComparison(pkgs);
+---
+<section id="packages" class="scroll-mt-20 bg-bone px-4 py-24 sm:px-6" aria-labelledby="packages-title">
+  <div class="mx-auto max-w-7xl">
+    <div class="max-w-2xl" data-reveal>
+      <p class="text-xs font-semibold uppercase tracking-[0.3em] text-orange-dark">Home construction packages</p>
+      <h2 id="packages-title" class="mt-3 text-4xl leading-tight text-charcoal sm:text-6xl">One clear price <em class="italic">per square foot.</em></h2>
+      <p class="mt-4 text-muted">Every package covers design, structure, finishes and supervision. Pick a starting point; we'll tailor it at the site visit.</p>
+    </div>
+
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+      {pkgs.map((p) => (
+        <li
+          class:list={[
+            'relative flex flex-col rounded-3xl p-6 ring-1 transition-shadow hover:shadow-xl',
+            p.data.highlight ? 'bg-charcoal text-white ring-charcoal' : 'bg-white ring-black/10',
+          ]}
+          data-reveal
+        >
+          {p.data.highlight && (
+            <span class="absolute -top-3 left-6 rounded-full bg-orange px-3 py-1 text-xs font-semibold text-ink">Most chosen</span>
+          )}
+          <h3 class="text-2xl">{p.data.name}</h3>
+          <p class="mt-4">
+            <span class="font-display text-5xl">{rupees(p.data.pricePerSqft)}</span>
+            <span class:list={['ml-1 text-sm', p.data.highlight ? 'text-white/70' : 'text-muted']}>/ sq ft</span>
+          </p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm" role="list">
+            {p.data.keyHighlights.map((h) => (
+              <li class="flex gap-2">
+                <svg class="mt-0.5 shrink-0 text-orange" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8.5 3 3 7-7" /></svg>
+                {h}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 flex flex-col gap-2">
+            <a
+              href={`/packages/${p.id}`}
+              class:list={[
+                'rounded-full px-5 py-3 text-center text-sm font-semibold transition-colors',
+                p.data.highlight ? 'bg-orange text-ink hover:bg-white' : 'bg-charcoal text-white hover:bg-orange hover:text-ink',
+              ]}
+            >View full specs<span class="sr-only"> for {p.data.name}</span></a>
+            <a
+              href={`/contact?package=${p.id}`}
+              class:list={['rounded-full px-5 py-3 text-center text-sm font-semibold underline-offset-4 hover:underline', p.data.highlight ? 'text-white' : 'text-charcoal']}
+            >Get a quote<span class="sr-only"> for {p.data.name}</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-12 text-center">
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 rounded-full border border-charcoal px-6 py-3 font-semibold text-charcoal transition-colors hover:bg-charcoal hover:text-white"
+        aria-expanded="false"
+        aria-controls="compare"
+        data-compare-toggle
+      >
+        <span data-label>Compare all packages</span>
+        <svg class="transition-transform" data-chevron width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+      </button>
+    </div>
+
+    <div id="compare" class="mt-10" hidden>
+      <!-- Desktop / tablet: one table, sticky package header -->
+      <div class="hidden md:block">
+        <table class="w-full border-separate border-spacing-0 text-left text-sm">
+          <caption class="sr-only">Specification comparison of all packages</caption>
+          <thead class="sticky top-16 z-10">
+            <tr>
+              <th scope="col" class="w-[20%] rounded-tl-2xl bg-charcoal px-4 py-4 text-white/70 font-medium">Specification</th>
+              {pkgs.map((p, i) => (
+                <th scope="col" class:list={['bg-charcoal px-4 py-4 text-white', i === pkgs.length - 1 && 'rounded-tr-2xl']}>
+                  <span class="block font-display text-lg">{p.data.name}</span>
+                  <span class="text-orange">{rupees(p.data.pricePerSqft)}/sq ft</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {groups.map((g) => (
+            <tbody>
+              <tr>
+                <th scope="colgroup" colspan={pkgs.length + 1} class="bg-bone px-4 pb-2 pt-8 font-display text-xl text-charcoal">{g.group}</th>
+              </tr>
+              {g.rows.map((r) => (
+                <tr class="align-top odd:bg-white even:bg-white/60">
+                  <th scope="row" class="border-b border-black/5 px-4 py-3 font-semibold text-charcoal">{r.label}</th>
+                  {r.values.map((v) => (
+                    <td class="border-b border-black/5 px-4 py-3 text-ink/80">
+                      {v ?? <span class="text-concrete" aria-label="Not included">—</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+
+      <!-- Phone: accordion per spec group -->
+      <div class="space-y-3 md:hidden">
+        {groups.map((g) => (
+          <details class="group rounded-2xl bg-white ring-1 ring-black/10">
+            <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-display text-lg text-charcoal">
+              {g.group}
+              <svg class="transition-transform group-open:rotate-180" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+            </summary>
+            <dl class="divide-y divide-black/5 px-5 pb-4">
+              {g.rows.map((r) => (
+                <div class="py-3">
+                  <dt class="text-sm font-semibold text-charcoal">{r.label}</dt>
+                  <dd class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+                    {r.values.map((v, i) => (
+                      <>
+                        <span class="text-muted">{pkgs[i].data.name}</span>
+                        <span class="text-ink/85">{v ?? '—'}</span>
+                      </>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-compare-toggle]');
+  const panel = document.getElementById('compare');
+  btn?.addEventListener('click', () => {
+    if (!panel) return;
+    const open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('[data-label]')!.textContent = open ? 'Hide comparison' : 'Compare all packages';
+    btn.querySelector<SVGElement>('[data-chevron]')!.style.transform = open ? 'rotate(180deg)' : '';
+    window.dispatchEvent(new Event('resize')); // let ScrollTrigger re-measure
+  });
+</script>

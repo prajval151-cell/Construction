@@ -1,0 +1,65 @@
+---
+import { getPackages } from '../lib/packages';
+import { rupees } from '../lib/format';
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+const pkgs = await getPackages();
+const field = dark
+  ? 'w-full rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-white placeholder:text-white/40 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/40'
+  : 'w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-ink placeholder:text-concrete focus:border-orange-dark focus:outline-none focus:ring-2 focus:ring-orange/40';
+const label = dark ? 'mb-1.5 block text-sm font-medium text-white/80' : 'mb-1.5 block text-sm font-medium text-charcoal';
+---
+<!-- Netlify Forms picks this up at deploy time (data-netlify). Submissions: Netlify dashboard → Forms → "site-visit". -->
+<form name="site-visit" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company_website" class="grid gap-5 sm:grid-cols-2" data-site-visit-form>
+  <input type="hidden" name="form-name" value="site-visit" />
+  <input type="hidden" name="estimate" value="" data-estimate-field />
+  <p class="hidden"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div>
+    <label for="sv-name" class={label}>Name</label>
+    <input id="sv-name" name="name" required autocomplete="name" class={field} placeholder="Your name" />
+  </div>
+  <div>
+    <label for="sv-mobile" class={label}>Mobile</label>
+    <input id="sv-mobile" name="mobile" type="tel" required inputmode="tel" autocomplete="tel" pattern="[+]?[0-9 \-]{10,15}" title="10-digit mobile number" class={field} placeholder="98765 43210" />
+  </div>
+  <div>
+    <label for="sv-location" class={label}>Plot location</label>
+    <input id="sv-location" name="location" required autocomplete="address-level2" class={field} placeholder="e.g. Porur, Chennai" />
+  </div>
+  <div>
+    <label for="sv-plot" class={label}>Plot size <span class="font-normal opacity-60">(optional)</span></label>
+    <input id="sv-plot" name="plot_size" class={field} placeholder="e.g. 1,200 sq ft or 30×40" />
+  </div>
+  <div class="sm:col-span-2">
+    <label for="sv-package" class={label}>Package interest <span class="font-normal opacity-60">(optional)</span></label>
+    <select id="sv-package" name="package" class={field} data-package-select>
+      <option value="">Not sure yet</option>
+      {pkgs.map((p) => <option value={p.id}>{p.data.name}, {rupees(p.data.pricePerSqft)}/sq ft</option>)}
+      <option value="rental-resale">Property rental / resale</option>
+    </select>
+  </div>
+  <p class="hidden sm:col-span-2 rounded-xl bg-orange/15 px-4 py-3 text-sm" data-estimate-note></p>
+  <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
+    <button type="submit" data-magnetic class="rounded-full bg-orange px-8 py-3.5 font-semibold text-ink transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange">Book a free site visit</button>
+    <p class:list={['text-xs', dark ? 'text-white/60' : 'text-muted']}>We'll call you within one working day. No spam.</p>
+  </div>
+</form>
+
+<script>
+  // Prefill from links like /contact?package=pioneer or ?interest=rental-resale, and from a calculator estimate (milestone 4).
+  const params = new URLSearchParams(location.search);
+  const want = params.get('package') ?? params.get('interest');
+  document.querySelectorAll<HTMLSelectElement>('[data-package-select]').forEach((sel) => {
+    if (want && [...sel.options].some((o) => o.value === want)) sel.value = want;
+  });
+  let estimate = params.get('estimate');
+  try { estimate ??= sessionStorage.getItem('aarav-estimate'); } catch {}
+  if (estimate) {
+    document.querySelectorAll<HTMLInputElement>('[data-estimate-field]').forEach((f) => (f.value = estimate!));
+    document.querySelectorAll<HTMLElement>('[data-estimate-note]').forEach((n) => {
+      n.textContent = `Your estimate will be attached: ${estimate}`;
+      n.classList.remove('hidden');
+    });
+  }
+</script>
