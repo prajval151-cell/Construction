@@ -24,6 +24,29 @@ Keep **one house** throughout. Use **photo #4** (the finished three-storey house
 
 ---
 
+## ★ THE WALKTHROUGH JOURNEY (what the owner wants: "entering a real home")
+The whole home page becomes **one continuous camera move** that plays as the visitor swipes: street → gate → front door → living → kitchen → stairs → bedroom → bathroom → terrace. No cuts, so it feels like walking in.
+
+**How to make it continuous:** make it as a **chain of clips**. Each clip's **start frame = the last frame of the previous clip**. In Kling / Veo / Hailuo use *image-to-video* (or "extend"): download clip 1, take its last frame (screenshot the end, or the tool's "use last frame"), and give it as the start image of clip 2, and so on. Same house, same daylight, same slow walking speed (about 1 step per second), camera at eye height (1.5 m), smooth gimbal, **no cuts, no people, no text**.
+
+Make it **9:16 (1080×1920)**. If you can, also make 16:9 (1920×1080) for desktop. 5–8 s per clip.
+
+| # | Start frame | Prompt |
+|---|---|---|
+| J1 | photo #4 (finished house) | Smooth steady gimbal shot at eye height walking slowly toward this house from the street, the black gate opens on its own hinges, camera passes through the gate across the parking toward the front door. Daylight, photoreal, no people, no text. |
+| J2 | last frame of J1 | The teak main door opens inward and the camera walks slowly through it into a bright living room with white marble-look floor tiles, a TV wall with wooden panels, a sofa and a large window. Smooth, continuous, eye height, photoreal, no people, no text. |
+| J3 | last frame of J2 | Camera turns slowly to the right and walks into an open galley kitchen with black granite counters, glossy white and pale blue cabinets and marble-look floor. Smooth, continuous, photoreal, no people, no text. |
+| J4 | last frame of J3 | Camera turns back and walks to a staircase with dark granite steps and a steel railing, then climbs the stairs slowly, a jali skylight above. Smooth, continuous, photoreal, no people, no text. |
+| J5 | last frame of J4 | At the top of the stairs the camera walks into a bedroom with a queen bed, a full-height sliding wardrobe with glossy cream panels and an AC above the window. Smooth, continuous, photoreal, no people, no text. |
+| J6 | last frame of J5 | Camera walks to an attached bathroom door, it opens, revealing full-height blue marble-look wall tiles, a wall-hung toilet and a counter basin. Smooth, continuous, photoreal, no people, no text. |
+| J7 | last frame of J6 | Camera turns, walks up the last stairs and out onto a terrace with red clay tiles, a white parapet and a pergola; coconut palms and the neighbourhood at golden hour. Camera stops and holds the view. Photoreal, no text. |
+
+**Optional, best of all:** put **clip 1 (the build time-lapse, already made)** before J1, so the visitor sees the house built and then walks into it.
+
+Send J1…J7 as MP4s (names `J1.mp4`…`J7.mp4`). The developer joins them, removes any repeated frames at the joins, turns them into one scroll sequence, and places the room/package text at the right moments.
+
+---
+
 ## The scroll story (in order)
 
 ### 1. Build time-lapse: empty plot → finished house (12–15 s) ★ most important
