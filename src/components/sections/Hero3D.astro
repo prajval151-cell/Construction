@@ -3,20 +3,31 @@ import scene from '../../content/scenes/build3d.json';
 import settings from '../../content/settings.json';
 import { whatsappHref } from '../../scripts/contact';
 const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays ?? null;
+// Realistic footage (frames from an AI/real video) wins over the procedural 3D house when present.
+const video = (scene as { video?: { framesPath: string; frameCount: number; ext: string; poster: string; alt: string; stageAt: number[] } }).video ?? null;
+const stages = scene.stages.map((s, i) => ({ ...s, at: video?.stageAt[i] ?? s.at }));
 ---
-<section id="hero" class="relative h-[640svh] bg-bone text-charcoal motion-reduce:h-auto" aria-labelledby="hero-title" data-hero3d>
-  <script type="application/json" data-hero-config set:html={JSON.stringify({ stages: scene.stages, totalDays })} />
+<section id="hero" class:list={['relative bg-bone text-charcoal motion-reduce:h-auto', video ? 'h-[520svh]' : 'h-[640svh]']} aria-labelledby="hero-title" data-hero3d>
+  <script type="application/json" data-hero-config set:html={JSON.stringify({ stages, totalDays, video })} />
 
   <div class="sticky top-0 h-svh overflow-hidden motion-reduce:static motion-reduce:h-[75svh]">
-    <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={scene.alt} data-hero-canvas></canvas>
+    {/* Footage: full screen on phones, a tall framed panel on desktop */}
+    {video ? (
+      <div class="absolute inset-0 overflow-hidden lg:inset-auto lg:right-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))] lg:top-1/2 lg:h-[84svh] lg:w-[47svh] lg:-translate-y-1/2 lg:rounded-[2rem] lg:shadow-[0_40px_120px_-30px_rgba(0,0,0,0.55)]">
+        <img src={video.poster} alt="" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" />
+        <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={video.alt} data-hero-canvas></canvas>
+      </div>
+    ) : (
+      <canvas class="absolute inset-0 h-full w-full" role="img" aria-label={scene.alt} data-hero-canvas></canvas>
+    )}
     <!-- Soft wash so text stays readable (light by day, dark at dusk) -->
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-bone from-25% via-bone/60 via-40% to-transparent to-55% transition-opacity duration-700 lg:bg-gradient-to-r lg:from-bone/90 lg:via-bone/20" data-wash-day aria-hidden="true"></div>
+    <div class:list={['pointer-events-none absolute inset-0 bg-gradient-to-t from-bone from-25% via-bone/60 via-40% to-transparent to-55% transition-opacity duration-700 lg:bg-gradient-to-r lg:from-bone/90 lg:via-bone/20', video && 'lg:hidden']} data-wash-day aria-hidden="true"></div>
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal from-25% via-charcoal/60 via-40% to-transparent to-55% opacity-0 transition-opacity duration-700 lg:bg-gradient-to-r lg:from-charcoal/80 lg:via-charcoal/10" data-wash-dusk aria-hidden="true"></div>
 
     <div class="relative mx-auto flex h-full max-w-7xl flex-col px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-20 sm:px-6 lg:justify-center lg:pb-0 lg:pt-0 motion-reduce:hidden" data-hero-copy>
       <!-- Stage rail -->
       <ol class="flex gap-1.5 lg:max-w-md" aria-label="Build stages">
-        {scene.stages.map((s, i) => (
+        {stages.map((s, i) => (
           <li class="flex-1">
             <span class="block h-1 overflow-hidden rounded-full bg-current/15"><span class="block h-full w-full origin-left bg-orange" style="transform:scaleX(0)" data-rail-fill={i}></span></span>
             <span class="mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.16em] opacity-45 transition-opacity sm:text-[11px]" data-rail-label={i}>{s.label}</span>
@@ -29,20 +40,20 @@ const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays 
           <p class="text-xs font-semibold uppercase tracking-[0.28em] text-orange-dark transition-colors" data-eyebrow>House construction · Chennai &amp; Tamil Nadu</p>
           {totalDays && <p class="ml-auto font-display text-xl text-orange" aria-hidden="true" data-day>Day 1</p>}
         </div>
-        <div class="relative min-h-[5.5rem] sm:mt-3 sm:min-h-[8rem] lg:min-h-[9.5rem]">
+        <div class="relative min-h-[5.5rem] sm:mt-3 sm:min-h-[8rem] lg:min-h-[13.5rem]">
           <h1 id="hero-title" class="absolute inset-x-0 top-0 text-[2.55rem] leading-[1.02] transition-[opacity,transform] duration-500 sm:text-6xl lg:text-7xl" data-intro>
             Built from <em class="italic text-orange">open ground.</em>
           </h1>
-          {scene.stages.slice(1).map((s, i) => (
+          {stages.slice(1).map((s, i) => (
             <p class="absolute inset-x-0 top-0 translate-y-5 font-display text-[2.55rem] leading-[1.02] opacity-0 transition-[opacity,transform] duration-500 sm:text-6xl lg:text-7xl" aria-hidden="true" data-stage-title={i + 1}>{s.title}</p>
           ))}
         </div>
 
         <!-- Glass detail card -->
         <div class="mr-14 mt-3 rounded-2xl border border-white/40 bg-white/45 p-3 sm:mr-0 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors sm:p-5" data-card>
-          <p class="hidden text-sm leading-relaxed opacity-85 sm:block" data-stage-text>{scene.stages[0].text}</p>
+          <p class="hidden text-sm leading-relaxed opacity-85 sm:block" data-stage-text>{stages[0].text}</p>
           <ul class="flex flex-wrap gap-1.5 sm:mt-3" data-stage-details>
-            {scene.stages[0].details.map((d) => <li class="rounded-full bg-charcoal/5 px-2.5 py-1 text-[11px] font-medium">{d}</li>)}
+            {stages[0].details.map((d) => <li class="rounded-full bg-charcoal/5 px-2.5 py-1 text-[11px] font-medium">{d}</li>)}
           </ul>
         </div>
 
@@ -69,7 +80,7 @@ const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays 
     <div class="mx-auto max-w-5xl">
       <p class="font-display text-5xl" aria-hidden="true">Built from <em class="italic text-orange">open ground.</em></p>
       <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {scene.stages.map((s) => (
+        {stages.map((s) => (
           <li class="rounded-2xl bg-white p-5">
             <p class="text-xs font-semibold uppercase tracking-[0.2em] text-orange-dark">{s.label}</p>
             <p class="mt-1 font-display text-2xl">{s.title}</p>
@@ -95,12 +106,19 @@ const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cfg = JSON.parse(hero.querySelector('[data-hero-config]')!.textContent!) as {
       stages: { at: number; label: string; title: string; text: string; details: string[] }[]; totalDays: number | null;
+      video: { framesPath: string; frameCount: number; ext: string } | null;
     };
-    import('../../scripts/build-scene').then(({ BuildScene }) => {
-      let scene: InstanceType<typeof BuildScene>;
-      try { scene = new BuildScene(canvas); } catch { canvas.remove(); ready(); return; } // no WebGL: text-only hero
-      if (reduced) { scene.renderAt(1); ready(); return; }
-      scene.renderAt(0);
+    const loader: Promise<{ setProgress(p: number): void; renderAt?(p: number): void }> = cfg.video
+      ? import('../../scripts/scroll-sequence').then(({ ScrollSequence }) => {
+          const seq = new ScrollSequence({ canvas, path: cfg.video!.framesPath, count: cfg.video!.frameCount, ext: cfg.video!.ext, eager: 12,
+            onLoadProgress: (l, t) => window.dispatchEvent(new CustomEvent('hero:frames', { detail: l / t })) });
+          return seq.ready.then(() => ({ setProgress: (p: number) => seq.setProgress(p), renderAt: (p: number) => seq.setProgress(p) }));
+        })
+      : import('../../scripts/build-scene').then(({ BuildScene }) => new BuildScene(canvas));
+    loader.catch(() => null).then((scene) => {
+      if (!scene) { canvas.remove(); ready(); return; } // no WebGL / frames failed: text-only hero
+      if (reduced) { scene.renderAt?.(1); ready(); return; }
+      scene.renderAt?.(0);
       ready();
 
       const q = <T extends Element = HTMLElement>(s: string) => hero.querySelector<T>(s);
@@ -132,7 +150,7 @@ const totalDays = (settings as { heroTotalDays?: number | null }).heroTotalDays 
           fills[i].style.transform = `scaleX(${Math.min(1, Math.max(0, (p - s.at) / (end - s.at)))})`;
         });
         // switch the copy to light-on-dark as dusk falls in the scene
-        const isNight = p > 0.9;
+        const isNight = !cfg.video && p > 0.9;
         if (isNight !== night) {
           night = isNight;
           copy.classList.toggle('text-white', night);

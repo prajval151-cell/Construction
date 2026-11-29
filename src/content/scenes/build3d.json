@@ -2,17 +2,86 @@
   "name": "3D build story (hero)",
   "alt": "A 3D Aarav home building itself as you scroll: plot, footings, concrete frame, brick walls with scaffolding, roof, then the plastered, lit-up home at dusk.",
   "stages": [
-    { "at": 0,    "label": "Plot",    "title": "Built from open ground.",    "text": "It starts with your plot, a site visit and a plan drawn for it.",
-      "details": ["Free site visit", "2D plans + 3D elevation in every package", "Soil test report from Essential Living up"] },
-    { "at": 0.1,  "label": "Footing", "title": "Foundations first.",         "text": "Footings and plinth beams, cast to the structural drawings.",
-      "details": ["Basement height up to 2–5 ft by package", "Concrete M20, M25 in Pioneer", "Cement: JSW · Ramco · Dalmia"] },
-    { "at": 0.22, "label": "Frame",   "title": "Steel set with care.",       "text": "Columns, beams and slabs, floor by floor.",
-      "details": ["Steel: ISI brand · Arun TMT · ARS · TATA", "Ready-mix concrete for roof slabs", "Ceiling height 10–11 ft"] },
-    { "at": 0.4,  "label": "Walls",   "title": "Walls that last.",           "text": "Brick walls go up, with every window where you planned it.",
-      "details": ["Red brick · chamber brick · wire-cut brick", "9-inch outer walls, 4-inch inner walls", "M sand for blockwork"] },
-    { "at": 0.58, "label": "Roof",    "title": "A roof over your plans.",    "text": "Roof slab, parapet and terrace, sealed against the monsoon.",
-      "details": ["Parapet 3–3.5 ft", "Terrace waterproofing included", "Overhead tank up to 6,000 L"] },
-    { "at": 0.72, "label": "Home",    "title": "Ready to welcome you home.", "text": "Plastered, painted, wired and fitted. Then the lights come on.",
-      "details": ["Paint: Asian Paints · Nippon", "Switches: Fybros · Legrand · touch panels", "400+ quality checks before handover"] }
-  ]
+    {
+      "at": 0,
+      "label": "Plot",
+      "title": "Built from open ground.",
+      "text": "It starts with your plot, a site visit and a plan drawn for it.",
+      "details": [
+        "Free site visit",
+        "2D plans + 3D elevation in every package",
+        "Soil test report from Essential Living up"
+      ]
+    },
+    {
+      "at": 0.1,
+      "label": "Footing",
+      "title": "Foundations first.",
+      "text": "Footings and plinth beams, cast to the structural drawings.",
+      "details": [
+        "Basement height up to 2–5 ft by package",
+        "Concrete M20, M25 in Pioneer",
+        "Cement: JSW · Ramco · Dalmia"
+      ]
+    },
+    {
+      "at": 0.22,
+      "label": "Frame",
+      "title": "Steel set with care.",
+      "text": "Columns, beams and slabs, floor by floor.",
+      "details": [
+        "Steel: ISI brand · Arun TMT · ARS · TATA",
+        "Ready-mix concrete for roof slabs",
+        "Ceiling height 10–11 ft"
+      ]
+    },
+    {
+      "at": 0.4,
+      "label": "Walls",
+      "title": "Walls that last.",
+      "text": "Brick walls go up, with every window where you planned it.",
+      "details": [
+        "Red brick · chamber brick · wire-cut brick",
+        "9-inch outer walls, 4-inch inner walls",
+        "M sand for blockwork"
+      ]
+    },
+    {
+      "at": 0.58,
+      "label": "Finish",
+      "title": "Finished with care.",
+      "text": "Plaster, paint, windows, railings, gate and compound wall.",
+      "details": [
+        "Paint: Asian Paints · Nippon",
+        "Parapet 3–3.5 ft, terrace waterproofing",
+        "UPVC windows from Smart Start up"
+      ]
+    },
+    {
+      "at": 0.72,
+      "label": "Home",
+      "title": "Ready to welcome you home.",
+      "text": "Plastered, painted, wired and fitted. Ready for your family to move in.",
+      "details": [
+        "Switches: Fybros · Legrand · touch panels",
+        "Overhead tank up to 6,000 L",
+        "400+ quality checks before handover"
+      ]
+    }
+  ],
+  "video": {
+    "framesPath": "/frames/build",
+    "frameCount": 96,
+    "ext": "webp",
+    "poster": "/frames/build/poster.jpg",
+    "alt": "Realistic time-lapse of an Aarav home being built on its plot: empty red soil, concrete columns and slabs, brick walls behind bamboo scaffolding, plaster and paint, then the finished three-storey house.",
+    "stageAt": [
+      0,
+      0.08,
+      0.2,
+      0.4,
+      0.6,
+      0.84
+    ]
+  }
 }

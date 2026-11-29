@@ -26,6 +26,8 @@ Read this with `CLAUDE.md` (the spec) at the start of a new session.
 
 - **Home page redone to match the reference reels (owner decision, see CLAUDE.md)**: `Hero3D.astro` + `src/scripts/build-scene.ts`, a Three.js house (G+1, red-brick feature wall, balcony, pergola, compound wall, palms) that builds over 640svh of scroll: plot strings → footings → frame → walls + bamboo scaffolding → roof → plaster → dusk with lit windows. The camera orbits from aerial to eye level, and `setViewOffset` keeps the house clear of the copy (right on desktop, top on phones). Renders only when progress changes. About 131 KB gz, loaded with a dynamic import. Stage text and details are in `scenes/build3d.json`. The Projects section moved to `/projects`.
 
+- **Realistic hero footage**: `assets-src/1-build-9x16.mp4` (not committed; made with Canva's Locked Transformation from photo #4) → `public/frames/build/` (96 frames, 720w, 4.8 MB). `Hero3D.astro` plays these frames with `ScrollSequence` whenever `scenes/build3d.json` has a `video` block (stage timings in `video.stageAt`); remove that block to fall back to the procedural Three.js house. Desktop shows the upright clip as a tall panel beside the copy. Further footage to make is listed in `docs/ASSET_PROMPTS.md`.
+
 ## Next
 - Owner/dev: follow `docs/LAUNCH.md` (deploy, OAuth, collaborators, form email). Then test one save in /admin end to end.
 - When AI assets exist: `scripts/update-hero.sh`; explorer renders into `src/assets/explorer/` + `explorer.json`.
